@@ -43,6 +43,7 @@
   --couleur-bordure-champ: #d9cfc2; /* contour des champs */
   --couleur-sur-sombre: #c7d1e0;   /* texte secondaire sur bleu ardoise */
   --couleur-torii: #d57c4e;        /* filet sous les titres, mois en cours */
+  --couleur-torii-texte: #9f4f29;  /* torii lisible : petit texte chaud (design system Cabinet Savasta) */
   --couleur-bois-clair: #efe3d3;   /* bloc du rappel */
   --couleur-rose: #f8e6de;         /* mention de conseil */
   --couleur-sauge: #e1e7d8;        /* points forts */
@@ -129,7 +130,7 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 
 .surtitre {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -688,7 +689,7 @@ button.onglet-diet { border: 0; background: none; font-family: inherit; cursor: 
 .frise-barres i { height: 8px; border-radius: 999px; background: var(--couleur-bordure); }
 .frise-barres .frise-saison { background: var(--couleur-principale); }
 .frise-barres .frise-courant { background: var(--couleur-torii); }
-.frise-lettres { margin-top: 4px; font-size: 0.75rem; color: var(--couleur-discret); text-align: center; }
+.frise-lettres { margin-top: 4px; font-size: 0.875rem; color: var(--couleur-discret); text-align: center; }
 .frise-lettres .frise-actuel { color: var(--couleur-texte); font-weight: 700; }
 .recette { border-bottom: 1px solid var(--couleur-bordure); }
 .recette:last-of-type { border-bottom: 0; }
@@ -895,7 +896,7 @@ button.onglet-diet { border: 0; background: none; font-family: inherit; cursor: 
 .menu-recette-titre { font-weight: 700; }
 .menu-recette small { font-size: 0.82rem; color: var(--couleur-texte-doux); }
 .menu-recette-infos { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.menu-recette-saison { color: var(--couleur-torii); font-weight: 700; }
+.menu-recette-saison { color: var(--couleur-torii-texte); font-weight: 700; }
 .menu-recette[aria-pressed="true"] { background: var(--couleur-principale); border-color: var(--couleur-principale); color: #fff; }
 .menu-recette[aria-pressed="true"] small, .menu-recette[aria-pressed="true"] .menu-recette-saison { color: #fff; }
 .carnet-ligne { display: flex; align-items: center; gap: 8px; }
@@ -936,7 +937,7 @@ button.onglet-diet { border: 0; background: none; font-family: inherit; cursor: 
   background: var(--couleur-principale);
   color: #fff;
   border-radius: var(--rayon);
-  box-shadow: 0 6px 24px rgba(31, 42, 58, 0.25);
+  border: 1px solid var(--couleur-principale-foncee); /* à plat, sans ombre portée (design system) */
 }
 .bandeau-maj p { margin: 0 0 10px; }
 .bandeau-maj-actions { display: flex; align-items: center; gap: 16px; }
