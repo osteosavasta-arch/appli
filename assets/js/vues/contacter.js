@@ -157,7 +157,8 @@ function htmlJournal(contact) {
     ${liste}`;
 }
 
-export async function afficherContacter(parametre) {
+/** Écran complet ; sur l'accueil, appelé avec { avecBandeau: false } sous la photo et le nom du cabinet. */
+export async function afficherContacter(parametre, { avecBandeau = true } = {}) {
   ancre = parametre || '';
   const [contact, liens, cabinet] = await Promise.all([
     chargerJSON('config/contact.json'),
@@ -226,7 +227,7 @@ export async function afficherContacter(parametre) {
 
   return `
     <div class="contact-ecran">
-      ${bandeau({ titre: contact.titre })}
+      ${avecBandeau ? bandeau({ titre: contact.titre }) : ''}
 
       <p class="contact-statut ${ouvert ? 'contact-ouvert' : 'contact-ferme'}" role="status">
         <span class="contact-pastille" aria-hidden="true"></span><strong>${echapper(ouvert ? h.ouvert : h.ferme)}</strong>

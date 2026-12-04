@@ -14,6 +14,12 @@ import { afficherMenu, activerMenu, carnetDisponible } from './vues/menu.js';
 import { afficherCarnet, activerCarnet } from './vues/carnet.js';
 import { afficherParametres, activerParametres } from './vues/parametres.js';
 import { afficherContacter, activerContacter } from './vues/contacter.js';
+
+/** Accueil : rappel de consultation et écran « Contacter le cabinet » intégré. */
+async function activerAccueil(zone) {
+  await activerRappel(zone);
+  await activerContacter(zone);
+}
 import { chargerApparence } from './apparence.js';
 import { activerRappel } from './rappel.js';
 import { icone } from './icones.js';
@@ -101,7 +107,7 @@ const ecrans = {
 
 // Écrans qui ont des boutons à brancher après affichage
 const apresAffichage = {
-  'accueil': activerRappel,
+  'accueil': activerAccueil,
   'menu': activerMenu,
   'carnet': activerCarnet,
   'contacter': activerContacter,

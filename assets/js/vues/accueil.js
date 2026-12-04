@@ -1,16 +1,20 @@
 /* Écran d'accueil (direction « La salle de soins ») : photo de la salle, identité,
-   rendez-vous, quatre tuiles (la diététique est en retrait, dans Infos), rappel replié, puis la présentation du cabinet. */
+   puis tout l'écran « Contacter le cabinet » (rendez-vous, ouvert/fermé, tuiles des canaux…),
+   tuiles Étirements et Ressources (la diététique est en retrait, dans Infos),
+   rappel replié, puis la présentation du cabinet. */
 
 import { chargerJSON, estVisible, marqueRelecture, echapper } from '../app.js';
 import { blocRappel } from '../rappel.js';
 import { blocInstallation } from '../installation.js';
 import { icone } from '../icones.js';
+import { afficherContacter, activerContacter } from './contacter.js';
 
 export async function afficherAccueil() {
-  const [cabinet, liens, rappel] = await Promise.all([
+  const [cabinet, liens, rappel, contact] = await Promise.all([
     chargerJSON('config/cabinet.json'),
     chargerJSON('config/liens.json'),
     blocRappel(),
+    afficherContacter('', { avecBandeau: false }),
   ]);
 
   // La présentation ne s'affiche que si elle est validée
@@ -40,12 +44,11 @@ export async function afficherAccueil() {
     <div class="filet-torii"></div>
     <p class="accueil-qualite">${echapper(cabinet.profession)} · ${echapper(cabinet.ville)}</p>
 
+    ${contact}
+
     <nav aria-label="Accès rapide">
-      <a class="bouton bouton-secondaire" href="${echapper(liens.rendezVous.url)}" target="_blank" rel="noopener">${echapper(liens.rendezVous.libelle)}</a>
       <ul class="tuiles">
-        <li><a class="tuile" href="#contacter">${icone('bulle')}${echapper(liens.renseignements.libelle)}</a></li>
         <li><a class="tuile" href="#etirements">${icone('corps')}Étirements</a></li>
-        <li><a class="tuile" href="#contacter/venir">${icone('epingle')}Venir au cabinet</a></li>
         <li><span class="tuile tuile-bientot" aria-disabled="true">${icone('document')}<span>Ressources <small>(bientôt)</small></span></span></li>
       </ul>
     </nav>
