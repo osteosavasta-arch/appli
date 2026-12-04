@@ -13,10 +13,10 @@ import { afficherInfos, afficherPageTexte, afficherJournal, activerJournal } fro
 import { afficherMenu, activerMenu, carnetDisponible } from './vues/menu.js';
 import { afficherCarnet, activerCarnet } from './vues/carnet.js';
 import { afficherParametres, activerParametres } from './vues/parametres.js';
+import { afficherContacter, activerContacter } from './vues/contacter.js';
 import { chargerApparence } from './apparence.js';
 import { activerRappel } from './rappel.js';
 import { icone } from './icones.js';
-import './renseignements.js';
 import './partage.js';
 
 /* ---------- Mode relecture ----------
@@ -90,6 +90,8 @@ const ecrans = {
   'complement': afficherComplement,
   'menu': afficherMenu,
   'carnet': afficherCarnet,
+  'contacter': afficherContacter,
+  'rendez-vous': afficherRendezVous,
   'infos': afficherInfos,
   'confidentialite': () => afficherPageTexte('pages/confidentialite.md'),
   'mentions-legales': () => afficherPageTexte('pages/mentions-legales.md'),
@@ -102,9 +104,20 @@ const apresAffichage = {
   'accueil': activerRappel,
   'menu': activerMenu,
   'carnet': activerCarnet,
+  'contacter': activerContacter,
   'journal': activerJournal,
   'parametres': activerParametres,
 };
+
+/* « #rendez-vous » (raccourci de l'icône de l'appli) : ouvre la page de rendez-vous du site. */
+async function afficherRendezVous() {
+  const liens = await chargerJSON('config/liens.json');
+  setTimeout(() => { location.href = liens.rendezVous.url; }, 0);
+  return `
+    ${bandeau({ titre: liens.rendezVous.libelle })}
+    <p>Ouverture de la page de rendez-vous…</p>
+    <a class="bouton bouton-secondaire" href="${echapper(liens.rendezVous.url)}">${echapper(liens.rendezVous.libelle)}</a>`;
+}
 
 const zone = document.getElementById('contenu');
 

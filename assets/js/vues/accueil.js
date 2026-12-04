@@ -1,5 +1,5 @@
 /* Écran d'accueil (direction « La salle de soins ») : photo de la salle, identité,
-   rendez-vous, quatre tuiles, rappel replié, puis la présentation du cabinet. */
+   rendez-vous, quatre tuiles (la diététique est en retrait, dans Infos), rappel replié, puis la présentation du cabinet. */
 
 import { chargerJSON, estVisible, marqueRelecture, echapper } from '../app.js';
 import { blocRappel } from '../rappel.js';
@@ -43,9 +43,9 @@ export async function afficherAccueil() {
     <nav aria-label="Accès rapide">
       <a class="bouton bouton-secondaire" href="${echapper(liens.rendezVous.url)}" target="_blank" rel="noopener">${echapper(liens.rendezVous.libelle)}</a>
       <ul class="tuiles">
-        <li><button type="button" class="tuile" data-ouvrir="renseignements">${icone('bulle')}${echapper(liens.renseignements.libelle)}</button></li>
+        <li><a class="tuile" href="#contacter">${icone('bulle')}${echapper(liens.renseignements.libelle)}</a></li>
         <li><a class="tuile" href="#etirements">${icone('corps')}Étirements</a></li>
-        <li><a class="tuile tuile-verte" href="#dietetique">${icone('feuille')}Diététique</a></li>
+        <li><a class="tuile" href="#contacter/venir">${icone('epingle')}Venir au cabinet</a></li>
         <li><span class="tuile tuile-bientot" aria-disabled="true">${icone('document')}<span>Ressources <small>(bientôt)</small></span></span></li>
       </ul>
     </nav>

@@ -261,7 +261,8 @@ function onglets(actif) {
     </nav>`;
 }
 
-const ENTETE_DIETETIQUE = { surtitre: 'Votre alimentation', titre: 'Diététique' };
+// La diététique est en retrait : on y entre depuis Infos
+const ENTETE_DIETETIQUE = { surtitre: 'Votre alimentation', titre: 'Diététique', retour: { adresse: '#infos', libelle: 'Infos' } };
 
 export async function afficherDietetique(parametre) {
   if (parametre === 'complements') {

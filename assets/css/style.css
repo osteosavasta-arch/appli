@@ -991,3 +991,45 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .param-case input { width: 22px; height: 22px; accent-color: var(--couleur-principale); }
 
 .carnet-semaine > .carnet-supprimer { margin: 0 0 16px; color: var(--couleur-alerte); border-color: var(--couleur-alerte); }
+
+/* ---------- Contacter le cabinet (#contacter) ---------- */
+.contact-statut { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 1.1rem; }
+.contact-pastille { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--couleur-discret); }
+.contact-ouvert .contact-pastille { background: var(--couleur-plante); }
+.contact-ouvert strong { color: var(--couleur-plante); }
+.contact-ferme strong { color: var(--couleur-texte); }
+.contact-horaires { margin: 0 0 16px; color: var(--couleur-texte-doux); }
+.contact-mention-rdv { margin: -4px 0 16px; color: var(--couleur-texte-doux); font-size: 0.95rem; }
+.contact-retard { margin: 0 0 8px; }
+.contact-retard .carte { margin-top: -4px; }
+.contact-minutes { margin: 0 0 4px; }
+.contact-motifs { margin: 8px 0 16px; }
+.contact-motifs .menu-aide { margin: 0 0 8px; }
+.contact-canaux { list-style: none; padding: 0; margin: 0 0 8px; }
+.contact-canal { margin-bottom: 12px; }
+.contact-canal-titre { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.2rem; }
+.contact-canal-titre .icone { color: var(--couleur-principale); }
+.contact-numero { margin: 0 0 4px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.contact-dernier { margin: 0; color: var(--couleur-discret); font-size: 0.875rem; }
+.contact-dernier:empty { display: none; }
+.contact-canal .duo-boutons { margin-bottom: 0; }
+.contact-revoir { margin-top: 12px; }
+.contact-revoir-liste { margin: 0; padding-left: 1.2em; }
+.contact-revoir-liste li { margin-bottom: 6px; }
+.contact-revoir-liste small { color: var(--couleur-texte-doux); font-size: 0.875rem; }
+.contact-journal-bloc { margin: 24px 0 16px; }
+.contact-journal-bloc h2 { margin-top: 0; }
+.contact-journal { list-style: none; padding: 0; margin: 0 0 12px; }
+.contact-journal li { padding: 12px 0; border-bottom: 1px solid var(--couleur-bordure); }
+.contact-journal-entete { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 8px; }
+.contact-journal-entete .icone { color: var(--couleur-principale); }
+.contact-journal-entete span { color: var(--couleur-texte-doux); font-size: 0.95rem; }
+.contact-note { display: grid; gap: 4px; font-size: 0.875rem; font-weight: 700; color: var(--couleur-discret); }
+.contact-note textarea {
+  width: 100%; min-height: 48px; padding: 8px; resize: vertical;
+  border: 1px solid var(--couleur-bordure-champ); border-radius: var(--rayon-bouton);
+  background: #fff; color: var(--couleur-texte); font: inherit; font-size: 1rem; font-weight: 400;
+}
+.contact-points { margin: 0; padding-left: 1.2em; }
+.contact-points li { margin-bottom: 6px; }
+.carte-titre .icone { vertical-align: -3px; margin-right: 6px; color: var(--couleur-principale); }

@@ -9,7 +9,7 @@
    rechargés depuis Internet quand il y a du réseau.
    ========================================================= */
 
-const VERSION = 'v26.8';
+const VERSION = 'v27.1';
 const CACHE = `osteo-savasta-${VERSION}`;
 
 // Fichiers enregistrés dès l'installation
@@ -25,7 +25,7 @@ const FICHIERS_DE_BASE = [
   'assets/js/rappel.js',
   'assets/js/calcul-rappel.js',
   'assets/js/installation.js',
-  'assets/js/renseignements.js',
+  'assets/js/vues/contacter.js',
   'assets/js/partage.js',
   'assets/js/icones.js',
   'assets/js/vues/accueil.js',
@@ -45,6 +45,8 @@ const FICHIERS_DE_BASE = [
   'config/liens.json',
   'config/apparence.json',
   'config/cabinet.json',
+  'config/contact.json',
+  'assets/contact/osteo-savasta.vcf',
   'config/rappel.json',
   'data/etirements.json',
   'data/complements.json',

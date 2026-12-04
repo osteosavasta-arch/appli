@@ -4,7 +4,8 @@
 
 - Aucun compte à créer, aucun cookie, aucune publicité, aucune statistique de fréquentation.
 - L'application n'envoie aucune donnée au cabinet ni à un serveur.
-- Les seules informations que vous pouvez saisir (date de votre dernière consultation, menus de la semaine, recettes favorites) restent dans votre téléphone, et seulement si vous le demandez.
+- Les seules informations que vous pouvez saisir (date de votre dernière consultation, menus de la semaine, recettes favorites, notes sur vos échanges avec le cabinet) restent dans votre téléphone.
+- L'application n'a accès ni à vos appels, ni à vos SMS, ni à WhatsApp, ni à vos e-mails.
 
 ## Date de votre dernière consultation (facultatif)
 
@@ -25,6 +26,15 @@
 - Les quantités que vous modifiez dans vos listes de courses sont gardées dans votre téléphone, avec la semaine concernée.
 - « Mettre dans mes notes » ouvre la fenêtre de partage de votre téléphone : c'est vous qui choisissez l'application de destination.
 
+## Mes derniers échanges (écran « Contacter le cabinet »)
+
+- Quand vous touchez « Appeler », « Écrire un SMS », « Écrire sur WhatsApp », « Écrire un e-mail » ou « Je suis en retard », l'application note dans votre téléphone (stockage local du navigateur) le moyen choisi, la date et l'heure, et le motif choisi le cas échéant. Elle ne sait pas si l'appel a abouti ni si le message a été envoyé, et n'en connaît pas le contenu.
+- Vous pouvez ajouter une note à chaque échange. Elle reste dans votre téléphone. Évitez d'y écrire des informations médicales détaillées si d'autres personnes utilisent votre téléphone.
+- 30 échanges au plus sont gardés, les plus anciens sont effacés. Vous pouvez supprimer un échange ou tout effacer à tout moment, ou effacer les données du site dans votre navigateur.
+- « Revoir nos SMS » et « Revoir nos messages » ouvrent la conversation avec le cabinet dans l'application SMS ou WhatsApp de votre téléphone. L'application Ostéo Savasta ne lit pas ces conversations.
+- « Cabinet ouvert ou fermé » est calculé dans votre téléphone à partir des horaires du cabinet. Rien n'est transmis.
+- « Enregistrer le contact » télécharge la fiche du cabinet (nom, téléphone, e-mail, adresse, logo) : c'est vous qui choisissez de l'ajouter à vos contacts.
+
 ## Ce qui est enregistré automatiquement sur votre téléphone
 
 Pour fonctionner sans connexion, l'application garde sur votre téléphone une copie de ses propres pages (textes, images). Cette copie ne contient aucune information sur vous. Elle disparaît quand vous désinstallez l'application ou effacez les données du site.
@@ -40,12 +50,13 @@ Pour fonctionner sans connexion, l'application garde sur votre téléphone une c
 L'application ne charge aucun service tiers tant que vous ne le demandez pas. Ces services ne s'ouvrent que lorsque vous touchez le bouton correspondant :
 
 - **Prendre rendez-vous** ouvre la page de rendez-vous du site du cabinet (osteo-savasta.fr, hébergé par Squarespace), qui intègre le module de réservation Doctolib. Ces services ont leurs propres politiques de confidentialité et de cookies.
-- **WhatsApp Business** (bouton « Contacter le cabinet ») ouvre l'application WhatsApp avec un message pré-rempli que vous pouvez modifier ou ne pas envoyer. Si vous l'envoyez, l'échange est soumis aux règles de WhatsApp (Meta) : [politique de confidentialité de WhatsApp](https://www.whatsapp.com/legal/privacy-policy-eea).
+- **WhatsApp Business** (écran « Contacter le cabinet ») ouvre l'application WhatsApp avec un message pré-rempli que vous pouvez modifier ou ne pas envoyer. Si vous l'envoyez, l'échange est soumis aux règles de WhatsApp (Meta) : [politique de confidentialité de WhatsApp](https://www.whatsapp.com/legal/privacy-policy-eea).
 - **Laisser un avis** ouvre la page d'avis Google du cabinet. Si vous publiez un avis, il est soumis aux règles de Google : [règles de confidentialité de Google](https://policies.google.com/privacy).
-- **E-mail** ouvre votre messagerie habituelle. **Appeler** lance un appel depuis votre téléphone.
+- **E-mail** ouvre votre messagerie habituelle. **SMS** ouvre l'application de messages de votre téléphone, avec un message pré-rempli que vous pouvez modifier ou ne pas envoyer. **Appeler** lance un appel depuis votre téléphone.
+- **Itinéraire** ouvre Google Maps (l'application si elle est installée), qui reçoit l'adresse du cabinet et, si vous l'y autorisez, votre position : [règles de confidentialité de Google](https://policies.google.com/privacy).
 - **Vidéos d'étirements** : aucune image ni lecteur YouTube n'est chargé avant que vous touchiez « Lire la vidéo ». Le lecteur utilise alors le mode « confidentialité renforcée » de YouTube (youtube-nocookie.com). À partir de ce moment, YouTube (Google) reçoit des données techniques (adresse IP, appareil) et peut utiliser des traceurs. Les vidéos sont choisies par le cabinet. Voir les [conditions d'utilisation de YouTube](https://www.youtube.com/t/terms) et les [règles de confidentialité de Google](https://policies.google.com/privacy).
 
-Merci de ne pas envoyer d'informations médicales détaillées par message (WhatsApp ou e-mail).
+Merci de ne pas envoyer d'informations médicales détaillées par message (SMS, WhatsApp ou e-mail).
 
 ## Hébergement
 
@@ -56,4 +67,4 @@ L'application est hébergée par GitHub Pages (GitHub, Inc.). Selon la documenta
 Pour toute question sur vos données : osteo.savasta@gmail.com.
 Vous pouvez aussi adresser une réclamation à la CNIL : [https://www.cnil.fr](https://www.cnil.fr).
 
-Dernière mise à jour : 17 novembre 2026
+Dernière mise à jour : 4 décembre 2026

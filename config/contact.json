@@ -1,0 +1,65 @@
+{
+  "_aide": "Écran « Contacter le cabinet » (#contacter). Les numéros et l'adresse e-mail viennent de config/liens.json ; les horaires et l'adresse de config/cabinet.json. Les blocs qui ont un statut ne s'affichent que s'il vaut \"validee\". Dans les messages, {minutes} est remplacé par le nombre de minutes choisi.",
+  "titre": "Contacter le cabinet",
+  "horaires": {
+    "_aide": "Sert à afficher « Le cabinet est ouvert » ou « Le cabinet est fermé » (heure de la France). jours : 1 = lundi … 7 = dimanche. Les jours fériés et les congés ne sont pas pris en compte.",
+    "jours": [1, 2, 3, 4, 5],
+    "ouverture": "08:30",
+    "fermeture": "19:45",
+    "ouvert": "Le cabinet est ouvert",
+    "ferme": "Le cabinet est fermé",
+    "mentionRendezVous": "Prise de rendez-vous 24 h/24, 7 j/7 sur internet, ou par téléphone aux horaires du cabinet."
+  },
+  "motifs": {
+    "statut": "validee",
+    "titre": "Pour quelle raison ?",
+    "aide": "Choisissez un motif : votre message sera déjà écrit, vous pourrez le modifier avant de l'envoyer.",
+    "liste": [
+      { "libelle": "Décaler ou annuler un rendez-vous", "objet": "Mon rendez-vous", "message": "Bonjour, je souhaite décaler ou annuler mon rendez-vous du " },
+      { "libelle": "Question après une séance", "objet": "Question après ma séance", "message": "Bonjour, j'ai une question à la suite de ma séance : " },
+      { "libelle": "Première consultation", "objet": "Première consultation", "message": "Bonjour, je souhaite venir pour une première consultation. " },
+      { "libelle": "Facture ou attestation pour la mutuelle", "objet": "Facture pour ma mutuelle", "message": "Bonjour, pourriez-vous m'envoyer une facture pour ma mutuelle, pour ma séance du " },
+      { "libelle": "Autre question", "objet": "Demande de renseignements", "message": "Bonjour, j'ai une question concernant le cabinet d'ostéopathie. " }
+    ]
+  },
+  "canaux": {
+    "appel": { "titre": "Téléphone", "action": "Appeler", "revoir": "Mes appels" },
+    "sms": { "titre": "SMS", "action": "Écrire un SMS", "revoir": "Revoir nos SMS" },
+    "whatsapp": { "titre": "WhatsApp Business", "action": "Écrire sur WhatsApp", "revoir": "Revoir nos messages" },
+    "email": { "titre": "E-mail", "action": "Écrire un e-mail", "revoir": "Mes e-mails" }
+  },
+  "retard": {
+    "statut": "validee",
+    "bouton": "Je suis en retard",
+    "titre": "Prévenir le cabinet de votre retard",
+    "minutes": [5, 10, 15, 20],
+    "message": "Bonjour, je suis en route pour mon rendez-vous, j'aurai environ {minutes} minutes de retard. Merci de votre compréhension."
+  },
+  "journal": {
+    "titre": "Mes derniers échanges",
+    "aide": "Chaque fois que vous contactez le cabinet depuis l'application, la date est notée ici, seulement sur ce téléphone. Vous pouvez y ajouter une note (ce qui a été convenu, une date à retenir).",
+    "vide": "Aucun échange noté pour le moment.",
+    "aideRevoir": "Le téléphone ne permet pas à l'application de lire vos appels ni vos e-mails : voici ceux passés depuis l'application."
+  },
+  "fiche": {
+    "titre": "Enregistrer le cabinet dans mes contacts",
+    "texte": "Ajoutez le cabinet à vos contacts, avec son logo : vous le reconnaîtrez quand il vous appelle.",
+    "fichier": "assets/contact/osteo-savasta.vcf"
+  },
+  "itineraire": {
+    "titre": "Venir au cabinet",
+    "bouton": "Itinéraire"
+  },
+  "premiereSeance": {
+    "statut": "validee",
+    "titre": "Préparer ma première séance",
+    "points": [
+      "Apportez vos examens récents en lien avec le motif de consultation (radiographies, IRM, échographies, comptes rendus) et vos ordonnances en cours.",
+      "Pour un bébé ou un enfant, pensez à son carnet de santé.",
+      "Prévoyez une tenue confortable.",
+      "Paiement : espèces, chèque ou carte bancaire.",
+      "En cas d'empêchement, prévenez le cabinet dès que possible."
+    ]
+  },
+  "mention": "Merci de ne pas envoyer d'informations médicales détaillées par message."
+}

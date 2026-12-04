@@ -36,6 +36,9 @@ export async function afficherInfos() {
     ${adresse}
     <dl class="infos-liste">${lignes}</dl>
 
+    <a class="carte lien-menu" href="#dietetique">${icone('feuille')}<span><strong>Diététique</strong>
+      <small>Aliments de saison, compléments alimentaires et menus de la semaine.</small></span>${icone('chevron', 'icone-petite')}</a>
+
     <div class="carte">
       <h2 class="carte-titre">Installer l'application</h2>
       ${blocInstallation() || "<p>L'application est installée sur ce téléphone.</p>"}
@@ -44,7 +47,7 @@ export async function afficherInfos() {
 
     <div class="carte">
       <h2 class="carte-titre">Vos données</h2>
-      <p>Aucun compte, aucun cookie, aucune statistique : l'application ne recueille aucune donnée personnelle.</p>
+      <p>Aucun compte, aucun cookie, aucune statistique : l'application ne recueille aucune donnée personnelle. Ce que vous enregistrez (rappel, carnet, derniers échanges) reste dans votre téléphone.</p>
       <p><a href="#journal">Journal technique</a> : les erreurs éventuelles de l'application, à transmettre au cabinet en cas de souci.</p>
     </div>`;
 }
