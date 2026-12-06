@@ -4,8 +4,9 @@
    le mode « confidentialité renforcée » (youtube-nocookie.com).
    Adresse : #etirements (toutes) ou #etirements/dos (une sous-catégorie). */
 
-import { chargerJSON, estVisible, marqueRelecture, echapper, bandeau } from '../app.js';
+import { chargerJSON, estVisible, marqueRelecture, echapper } from '../app.js';
 import { icone } from '../icones.js';
+import { enteteConseils } from './conseils.js';
 
 export async function afficherEtirements(parametre) {
   const donnees = await chargerJSON('data/etirements.json');
@@ -28,7 +29,7 @@ export async function afficherEtirements(parametre) {
   }).join('');
 
   return `
-    ${bandeau({ titre: 'Étirements' })}
+    ${enteteConseils('etirements')}
     ${onglets}
     ${sections}
     <p class="note-tiers">

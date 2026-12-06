@@ -9,7 +9,7 @@
    rechargés depuis Internet quand il y a du réseau.
    ========================================================= */
 
-const VERSION = 'v27.3';
+const VERSION = 'v27.4';
 const CACHE = `osteo-savasta-${VERSION}`;
 
 // Fichiers enregistrés dès l'installation
@@ -30,6 +30,7 @@ const FICHIERS_DE_BASE = [
   'assets/js/icones.js',
   'assets/js/vues/accueil.js',
   'assets/js/vues/dietetique.js',
+  'assets/js/vues/conseils.js',
   'assets/js/vues/etirements.js',
   'assets/js/vues/pages.js',
   'assets/js/vues/menu.js',

@@ -18,7 +18,6 @@ import { afficherContacter, activerContacter } from './vues/contacter.js';
 /** Accueil : rappel de consultation et écran « Contacter le cabinet » intégré. */
 async function activerAccueil(zone) {
   await activerRappel(zone);
-  await activerContacter(zone);
 }
 import { chargerApparence } from './apparence.js';
 import { activerRappel } from './rappel.js';
@@ -157,7 +156,7 @@ async function afficherEcran() {
 
   // Met en évidence l'onglet actif du menu
   document.querySelectorAll('.menu a[data-route]').forEach((lien) => {
-    if (lien.dataset.route === route) lien.setAttribute('aria-current', 'page');
+    if (lien.dataset.route.split(' ').includes(route)) lien.setAttribute('aria-current', 'page');
     else lien.removeAttribute('aria-current');
   });
 

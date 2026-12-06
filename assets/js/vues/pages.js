@@ -2,16 +2,18 @@
    Les pages texte sont écrites en Markdown simple dans le dossier pages/ :
    # Titre, ## Sous-titre, - élément de liste, **gras**, [texte](adresse). */
 
-import { chargerJSON, echapper, bandeau } from '../app.js';
+import { chargerJSON, echapper, bandeau, estVisible, marqueRelecture } from '../app.js';
 import { blocInstallation } from '../installation.js';
 import { icone } from '../icones.js';
 import { ongletsInfos } from './parametres.js';
-import { carnetDisponible } from './menu.js';
+import { lienItineraire } from './contacter.js';
 
-export async function afficherInfos() {
-  const [cabinet, carnet] = await Promise.all([
+/* Infos pratiques (#infos, #infos/premiere-seance) : tout le pratique au même endroit,
+   adresse et itinéraire, horaires, tarif, accès, communes, première séance, installation. */
+export async function afficherInfos(parametre) {
+  const [cabinet, contact] = await Promise.all([
     chargerJSON('config/cabinet.json'),
-    carnetDisponible().catch(() => false),
+    chargerJSON('config/contact.json'),
   ]);
 
   // Infos pratiques de config/cabinet.json (une ligne vide n'est pas affichée)
@@ -31,8 +33,20 @@ export async function afficherInfos() {
   const adresse = cabinet.adresse
     ? `<p class="infos-adresse"><strong>Adresse</strong><br>
          <a href="${echapper(urlPlan)}" target="_blank" rel="noopener">${echapper(cabinet.adresse)}</a></p>
-       <a class="bouton bouton-contour" href="${echapper(urlPlan)}" target="_blank" rel="noopener">${icone('epingle', 'icone-petite')}Voir sur Google Maps</a>`
+       <a class="bouton bouton-contour" href="${echapper(lienItineraire(cabinet))}" target="_blank" rel="noopener">${icone('epingle', 'icone-petite')}${echapper(contact.itineraire.bouton)}</a>`
     : '';
+
+  // « Préparer ma première séance » (config/contact.json), repliée sauf si l'adresse la demande
+  let premiere = '';
+  if (estVisible(contact.premiereSeance)) {
+    const m = marqueRelecture(contact.premiereSeance);
+    premiere = `
+      <details class="carte contact-details${m.classe}" id="premiere-seance"${parametre === 'premiere-seance' ? ' open' : ''}>
+        <summary>${icone('document', 'icone-petite')}<span>${echapper(contact.premiereSeance.titre)}</span>${icone('chevronBas', 'icone-petite contact-fleche')}</summary>
+        ${m.etiquette}
+        <ul class="contact-points">${contact.premiereSeance.points.map((p) => `<li>${echapper(p)}</li>`).join('')}</ul>
+      </details>`;
+  }
 
   return `
     ${bandeau({ titre: 'Infos pratiques' })}
@@ -40,10 +54,7 @@ export async function afficherInfos() {
     ${adresse}
     <dl class="infos-liste">${lignes}</dl>
 
-    <a class="carte lien-menu" href="#dietetique">${icone('feuille')}<span><strong>Diététique</strong>
-      <small>Aliments de saison, compléments alimentaires et menus de la semaine.</small></span>${icone('chevron', 'icone-petite')}</a>
-    ${carnet ? `<a class="carte lien-menu" href="#carnet">${icone('document')}<span><strong>Mon carnet</strong>
-      <small>Vos listes de courses et vos recettes favorites.</small></span>${icone('chevron', 'icone-petite')}</a>` : ''}
+    ${premiere}
 
     <div class="carte">
       <h2 class="carte-titre">Installer l'application</h2>

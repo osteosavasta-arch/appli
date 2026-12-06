@@ -239,7 +239,6 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .identite div { min-width: 0; }
 .identite h1 { margin: 0; font-size: 1.75rem; }
 .accueil-qualite { margin: 0 0 16px; color: var(--couleur-texte-doux); }
-.accueil-adresse { margin: 0 0 16px; color: var(--couleur-texte-doux); }
 .tuiles {
   list-style: none;
   padding: 0;
@@ -1006,7 +1005,6 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .contact-ouvert .contact-pastille { background: var(--couleur-plante); }
 .contact-ouvert strong { color: var(--couleur-plante); }
 .contact-ferme strong { color: var(--couleur-texte); }
-.contact-mention-rdv { margin: -4px 0 16px; color: var(--couleur-texte-doux); font-size: 0.95rem; }
 .contact-retard { margin: 0 0 8px; }
 .contact-retard .carte { margin-top: -4px; }
 .contact-minutes { margin: 0 0 4px; }
@@ -1084,31 +1082,10 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .contact-details[open] { padding-bottom: 16px; }
 .contact-details > #contact-journal { margin-top: 0; }
 
-/* Accueil : quatre raccourcis ronds sous le bouton de rendez-vous */
-.raccourcis {
-  list-style: none; margin: 0 0 20px; padding: 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
-}
-.raccourci {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  min-height: 48px; color: var(--couleur-texte); font-size: 0.9rem; font-weight: 700;
-  text-align: center; text-decoration: none;
-}
-.raccourci-rond {
-  display: grid; place-items: center; width: 56px; height: 56px;
-  border-radius: 50%; background: var(--couleur-carte); border: 1px solid var(--couleur-bordure);
-  color: var(--couleur-principale); transition: background 0.2s, border-color 0.2s;
-}
-.raccourci:hover .raccourci-rond, .raccourci:active .raccourci-rond { background: var(--couleur-bois-clair); border-color: var(--couleur-bordure-champ); }
-
-/* Accueil : « Pour vous » et « Le cabinet » */
-.accueil-liste { list-style: none; margin: 0; padding: 0; }
-.accueil-liste .carte { margin-bottom: 8px; }
+/* Accueil : « Le cabinet » */
 .accueil-presentation p { margin: 0 0 10px; color: var(--couleur-texte-doux); }
-.accueil-adresse { display: flex; gap: 8px; align-items: flex-start; }
-.accueil-adresse .icone { margin-top: 3px; color: var(--couleur-principale); }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-fleche, .raccourci-rond { transition: none; }
+  .contact-fleche { transition: none; }
   .contact-motifs:not([hidden]), .contact-deplie:not([hidden]) { animation: none; }
 }

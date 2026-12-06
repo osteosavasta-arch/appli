@@ -1,23 +1,20 @@
 /* Écran d'accueil (direction « La salle de soins »), court comme une fiche de cabinet :
-   photo de la salle, identité, statut ouvert/fermé, bouton de rendez-vous,
-   quatre raccourcis ronds (Appeler, Écrire, Itinéraire, En retard),
-   rappel de consultation, « Pour vous » (étirements, diététique, première séance, infos),
-   puis le cabinet (présentation, avis, partage, installation, adresse).
-   Le détail des contacts est dans l'écran « Contacter ». */
+   photo de la salle, identité, encart « ouvert / fermé », rappel de consultation,
+   puis le cabinet (présentation, avis, partage).
+   Chaque chose a un seul endroit : rendez-vous dans le menu du bas, contacts dans
+   « Contacter », étirements et diététique dans « Conseils pratiques »,
+   adresse, tarif, première séance et installation dans « Infos ». */
 
 import { chargerJSON, estVisible, marqueRelecture, echapper } from '../app.js';
 import { blocRappel } from '../rappel.js';
-import { blocInstallation } from '../installation.js';
-import { icone } from '../icones.js';
-import { blocContactAccueil } from './contacter.js';
+import { blocStatutAccueil } from './contacter.js';
 
 export async function afficherAccueil() {
-  const [cabinet, liens, rappel, contactBloc, contact] = await Promise.all([
+  const [cabinet, liens, rappel, statut] = await Promise.all([
     chargerJSON('config/cabinet.json'),
     chargerJSON('config/liens.json'),
     blocRappel(),
-    blocContactAccueil(),
-    chargerJSON('config/contact.json'),
+    blocStatutAccueil(),
   ]);
 
   // La présentation ne s'affiche que si elle est validée
@@ -30,16 +27,6 @@ export async function afficherAccueil() {
         ${cabinet.presentation.texte.map((p) => `<p>${echapper(p)}</p>`).join('')}
       </div>`;
   }
-
-  const ligne = (href, nom, titre, detail) => `
-    <li><a class="carte lien-menu" href="${href}">${icone(nom)}<span><strong>${echapper(titre)}</strong>
-      <small>${echapper(detail)}</small></span>${icone('chevron', 'icone-petite')}</a></li>`;
-  const pourVous = [
-    ligne('#etirements', 'corps', 'Étirements', 'Des exemples en vidéo, à faire chez vous.'),
-    ligne('#dietetique', 'feuille', 'Diététique', 'Aliments de saison, compléments alimentaires et menus de la semaine.'),
-    estVisible(contact.premiereSeance) ? ligne('#contacter/premiere-seance', 'document', contact.premiereSeance.titre, 'Ce qu\'il faut apporter, le paiement.') : '',
-    ligne('#infos', 'epingle', 'Infos pratiques', 'Tarif, accès, communes desservies.'),
-  ].join('');
 
   return `
     <div class="ouverture">
@@ -57,19 +44,14 @@ export async function afficherAccueil() {
     <div class="filet-torii"></div>
     <p class="accueil-qualite">${echapper(cabinet.profession)} · ${echapper(cabinet.ville)}</p>
 
-    ${contactBloc}
+    ${statut}
 
     ${rappel}
 
-    <h2 class="accueil-section">Pour vous</h2>
-    <ul class="accueil-liste">${pourVous}</ul>
-
     <h2 class="accueil-section">Le cabinet</h2>
     ${presentation}
-    ${cabinet.adresse ? `<p class="accueil-adresse">${icone('epingle', 'icone-petite')}${echapper(cabinet.adresse)}</p>` : ''}
     <div class="actions-liens">
       <a href="${echapper(liens.avis.url)}" target="_blank" rel="noopener">${echapper(liens.avis.libelle)}</a>
       <button type="button" class="lien-discret" data-ouvrir="partage">${echapper(liens.partage.libelle)}</button>
-    </div>
-    ${blocInstallation()}`;
+    </div>`;
 }

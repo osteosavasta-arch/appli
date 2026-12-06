@@ -1,14 +1,15 @@
 /* =========================================================
-   Écran « Contacter le cabinet » (#contacter, #contacter/venir, #contacter/retard,
-   #contacter/ecrire, #contacter/premiere-seance) et bloc de contact de l'accueil.
-   - cabinet ouvert ou fermé (horaires de config/contact.json, heure de la France) ;
-   - Appeler, puis « Écrire au cabinet » : SMS, WhatsApp Business, e-mail ;
+   Écran « Contacter le cabinet » (#contacter, #contacter/retard, #contacter/ecrire)
+   et encart « ouvert / fermé » de l'accueil (horaires de config/contact.json, heure de la France).
+   Chaque chose a un seul endroit : le rendez-vous est dans le menu du bas, l'adresse,
+   l'itinéraire et la première séance dans Infos.
+   - « Je suis en retard », Appeler, puis « Écrire au cabinet » : SMS, WhatsApp Business, e-mail ;
      chaque canal écrit a deux boutons : « Écrire… » (message libre) et
      « Message pré-écrit » (liste des motifs : l'appli du téléphone s'ouvre avec le texte) ;
    - « Revoir » : SMS et WhatsApp ouvrent la conversation avec le cabinet dans l'appli
      du téléphone (avec tout l'historique) ; pour les appels et les e-mails, le navigateur
      n'y a pas accès : l'appli montre ceux passés depuis l'appli (journal local) ;
-   - « Je suis en retard », itinéraire, « Préparer ma première séance », fiche contact.
+   - mes derniers échanges, fiche contact.
    Rien n'est envoyé : le journal des échanges reste dans le téléphone
    (stockage local « osteo-savasta-echanges »), déclaré dans pages/confidentialite.md.
    Textes : config/contact.json ; numéros et e-mail : config/liens.json.
@@ -73,7 +74,7 @@ const lienSms = (liens, message) => `sms:${numeroDe(liens)}${message ? `?&body=$
 const lienWhatsapp = (liens, message) => `${liens.renseignements.whatsapp.url}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
 const motifsVisibles = (contact) => (estVisible(contact.motifs) ? contact.motifs.liste : []);
 
-function lienItineraire(cabinet) {
+export function lienItineraire(cabinet) {
   const destination = cabinet.rechercheGoogleMaps || cabinet.adresse || '';
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
 }
@@ -95,11 +96,6 @@ function htmlStatut(contact, cabinet) {
     </div>`;
 }
 
-function htmlRendezVous(contact, liens) {
-  return `
-    <a class="bouton bouton-secondaire" href="${echapper(liens.rendezVous.url)}" target="_blank" rel="noopener">${icone('agenda', 'icone-petite')}${echapper(liens.rendezVous.libelle)}</a>
-    <p class="contact-mention-rdv">${echapper(contact.horaires.mentionRendezVous)}</p>`;
-}
 
 function htmlDernier(canal) {
   const dernier = lireEchanges().find((e) => e.canal === canal);
@@ -220,58 +216,28 @@ function htmlJournal(contact) {
 
 const compteJournal = () => { const n = lireEchanges().length; return n ? ` (${n})` : ''; };
 
-/* ---------- Accueil : statut, rendez-vous et quatre raccourcis ronds ---------- */
-export async function blocContactAccueil() {
-  const [contact, liens, cabinet] = await Promise.all([
+/* ---------- Accueil : le cabinet est ouvert ou fermé ---------- */
+export async function blocStatutAccueil() {
+  const [contact, cabinet] = await Promise.all([
     chargerJSON('config/contact.json'),
-    chargerJSON('config/liens.json'),
     chargerJSON('config/cabinet.json'),
   ]);
-  const r = contact.raccourcis;
-  const rond = (href, nom, libelle, extra = '') => `
-    <li><a class="raccourci" href="${echapper(href)}"${extra}><span class="raccourci-rond">${icone(nom)}</span>${echapper(libelle)}</a></li>`;
-  return `
-    <section class="contact-ecran contact-accueil" aria-label="${echapper(contact.titre)}">
-      ${htmlStatut(contact, cabinet)}
-      ${htmlRendezVous(contact, liens)}
-      <ul class="raccourcis">
-        ${rond(liens.telephone.lien, 'telephone', r.appeler, ' data-noter="appel"')}
-        ${rond('#contacter/ecrire', 'message', r.ecrire)}
-        ${rond(lienItineraire(cabinet), 'epingle', r.itineraire, ' target="_blank" rel="noopener"')}
-        ${estVisible(contact.retard) ? rond('#contacter/retard', 'horloge', r.retard) : ''}
-      </ul>
-    </section>`;
+  return htmlStatut(contact, cabinet);
 }
 
 /* ---------- Écran complet ---------- */
 export async function afficherContacter(parametre) {
   ancre = parametre || '';
-  const [contact, liens, cabinet] = await Promise.all([
+  const [contact, liens] = await Promise.all([
     chargerJSON('config/contact.json'),
     chargerJSON('config/liens.json'),
-    chargerJSON('config/cabinet.json'),
   ]);
   const s = contact.sections;
-
-  let premiere = '';
-  if (estVisible(contact.premiereSeance)) {
-    const m = marqueRelecture(contact.premiereSeance);
-    premiere = `
-      <details class="carte contact-details${m.classe}" id="premiere-seance"${ancre === 'premiere-seance' ? ' open' : ''}>
-        <summary>${icone('document', 'icone-petite')}<span>${echapper(contact.premiereSeance.titre)}</span>${icone('chevronBas', 'icone-petite contact-fleche')}</summary>
-        ${m.etiquette}
-        <ul class="contact-points">${contact.premiereSeance.points.map((p) => `<li>${echapper(p)}</li>`).join('')}</ul>
-      </details>`;
-  }
-
-  const acces = cabinet.infosPratiques?.stationnement || '';
 
   return `
     <div class="contact-ecran">
       ${bandeau({ titre: contact.titre })}
 
-      ${htmlStatut(contact, cabinet)}
-      ${htmlRendezVous(contact, liens)}
       ${htmlRetard(contact, liens)}
 
       ${htmlCanalAppel(contact, liens)}
@@ -281,15 +247,6 @@ export async function afficherContacter(parametre) {
         ${['sms', 'whatsapp', 'email'].map((canal) => htmlCanalEcrit(canal, contact, liens)).join('')}
       </ul>
       <p class="panneau-mention">${echapper(contact.mention)}</p>
-
-      <h2 class="contact-section">${echapper(s.pratique)}</h2>
-      <div class="carte" id="venir">
-        <h3 class="carte-titre contact-canal-titre">${icone('epingle')}${echapper(contact.itineraire.titre)}</h3>
-        ${cabinet.adresse ? `<p>${echapper(cabinet.adresse)}</p>` : ''}
-        ${acces ? `<p class="menu-aide">${echapper(acces)}</p>` : ''}
-        <a class="bouton bouton-contour" href="${echapper(lienItineraire(cabinet))}" target="_blank" rel="noopener">${echapper(contact.itineraire.bouton)}</a>
-      </div>
-      ${premiere}
 
       <details class="carte contact-details" id="contact-journal-bloc">
         <summary>${icone('horloge', 'icone-petite')}<span>${echapper(contact.journal.titre)}<span class="js-compte-journal">${compteJournal()}</span></span>${icone('chevronBas', 'icone-petite contact-fleche')}</summary>

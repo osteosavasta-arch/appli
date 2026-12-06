@@ -1,8 +1,7 @@
 {
   "_aide": "Écran « Contacter le cabinet » (#contacter). Les numéros et l'adresse e-mail viennent de config/liens.json ; les horaires et l'adresse de config/cabinet.json. Les blocs qui ont un statut ne s'affichent que s'il vaut \"validee\". Dans les messages, {minutes} est remplacé par le nombre de minutes choisi.",
   "titre": "Contacter le cabinet",
-  "sections": { "ecrire": "Écrire au cabinet", "pratique": "Avant de venir" },
-  "raccourcis": { "_aide": "Boutons ronds de l'accueil.", "appeler": "Appeler", "ecrire": "Écrire", "itineraire": "Itinéraire", "retard": "En retard" },
+  "sections": { "ecrire": "Écrire au cabinet" },
   "horaires": {
     "_aide": "Sert à afficher « Le cabinet est ouvert » ou « Le cabinet est fermé » (heure de la France). jours : 1 = lundi … 7 = dimanche. Les jours fériés et les congés ne sont pas pris en compte.",
     "jours": [1, 2, 3, 4, 5],
