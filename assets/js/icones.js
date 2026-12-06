@@ -13,6 +13,7 @@ const TRACES = {
   horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   fiche: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.500"/><path d="M5.500 17c.800-2 2-3 3.500-3s2.700 1 3.500 3M15 10h3M15 13h3"/>',
   chevron: '<path d="M9 6l6 6-6 6"/>',
+  chevronBas: '<path d="M6 9l6 6 6-6"/>',
   retour: '<path d="M15 6l-6 6 6 6"/>',
   lecture: '<path d="M8 5l11 7-11 7z"/>',
   epingle: '<path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>',

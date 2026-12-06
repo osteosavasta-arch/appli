@@ -1,6 +1,8 @@
 {
   "_aide": "Écran « Contacter le cabinet » (#contacter). Les numéros et l'adresse e-mail viennent de config/liens.json ; les horaires et l'adresse de config/cabinet.json. Les blocs qui ont un statut ne s'affichent que s'il vaut \"validee\". Dans les messages, {minutes} est remplacé par le nombre de minutes choisi.",
   "titre": "Contacter le cabinet",
+  "sections": { "ecrire": "Écrire au cabinet", "pratique": "Avant de venir" },
+  "raccourcis": { "_aide": "Boutons ronds de l'accueil.", "appeler": "Appeler", "ecrire": "Écrire", "itineraire": "Itinéraire", "retard": "En retard" },
   "horaires": {
     "_aide": "Sert à afficher « Le cabinet est ouvert » ou « Le cabinet est fermé » (heure de la France). jours : 1 = lundi … 7 = dimanche. Les jours fériés et les congés ne sont pas pris en compte.",
     "jours": [1, 2, 3, 4, 5],
@@ -12,8 +14,8 @@
   },
   "motifs": {
     "statut": "validee",
-    "titre": "Pour quelle raison ?",
-    "aide": "Choisissez un motif : votre message sera déjà écrit, vous pourrez le modifier avant de l'envoyer.",
+    "titre": "Message pré-écrit",
+    "aide": "Touchez un motif : votre application s'ouvre avec le message déjà écrit, que vous pouvez modifier avant de l'envoyer.",
     "liste": [
       { "libelle": "Décaler ou annuler un rendez-vous", "objet": "Mon rendez-vous", "message": "Bonjour, je souhaite décaler ou annuler mon rendez-vous du " },
       { "libelle": "Question après une séance", "objet": "Question après ma séance", "message": "Bonjour, j'ai une question à la suite de ma séance : " },
@@ -24,9 +26,9 @@
   },
   "canaux": {
     "appel": { "titre": "Téléphone", "action": "Appeler", "revoir": "Mes appels" },
-    "sms": { "titre": "SMS", "action": "Écrire un SMS", "revoir": "Revoir nos SMS" },
-    "whatsapp": { "titre": "WhatsApp Business", "action": "Écrire sur WhatsApp", "revoir": "Revoir nos messages" },
-    "email": { "titre": "E-mail", "action": "Écrire un e-mail", "revoir": "Mes e-mails" }
+    "sms": { "titre": "SMS", "action": "Écrire un SMS", "predefini": "Message pré-écrit", "revoir": "Revoir nos SMS" },
+    "whatsapp": { "titre": "WhatsApp Business", "action": "Écrire sur WhatsApp", "predefini": "Message pré-écrit", "revoir": "Revoir nos messages" },
+    "email": { "titre": "E-mail", "action": "Écrire un e-mail", "predefini": "Message pré-écrit", "revoir": "Mes e-mails" }
   },
   "retard": {
     "statut": "validee",

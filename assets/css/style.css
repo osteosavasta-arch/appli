@@ -993,18 +993,23 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .carnet-semaine > .carnet-supprimer { margin: 0 0 16px; color: var(--couleur-alerte); border-color: var(--couleur-alerte); }
 
 /* ---------- Contacter le cabinet (#contacter) ---------- */
-.contact-statut { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 1.1rem; }
-.contact-pastille { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--couleur-discret); }
+/* Statut : pastille + « Le cabinet est ouvert » + horaires, dans un encart blanc chaud */
+.contact-statut {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin: 0 0 12px; padding: 12px 16px;
+  border-radius: var(--rayon); background: var(--couleur-carte);
+}
+.contact-statut p { margin: 0; display: flex; flex-direction: column; }
+.contact-statut strong { font-size: 1.05rem; }
+.contact-statut span { color: var(--couleur-texte-doux); font-size: 0.95rem; }
+.contact-pastille { flex: none; width: 12px; height: 12px; margin-top: 6px; border-radius: 50%; background: var(--couleur-discret); }
 .contact-ouvert .contact-pastille { background: var(--couleur-plante); }
 .contact-ouvert strong { color: var(--couleur-plante); }
 .contact-ferme strong { color: var(--couleur-texte); }
-.contact-horaires { margin: 0 0 16px; color: var(--couleur-texte-doux); }
 .contact-mention-rdv { margin: -4px 0 16px; color: var(--couleur-texte-doux); font-size: 0.95rem; }
 .contact-retard { margin: 0 0 8px; }
 .contact-retard .carte { margin-top: -4px; }
 .contact-minutes { margin: 0 0 4px; }
-.contact-motifs { margin: 8px 0 16px; }
-.contact-motifs .menu-aide { margin: 0 0 8px; }
 .contact-canaux { list-style: none; padding: 0; margin: 0 0 8px; }
 .contact-canal { margin-bottom: 12px; }
 .contact-canal-titre { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.2rem; }
@@ -1013,12 +1018,12 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .contact-dernier { margin: 0; color: var(--couleur-discret); font-size: 0.875rem; }
 .contact-dernier:empty { display: none; }
 .contact-canal .duo-boutons { margin-bottom: 0; }
+.contact-canal > .bouton { margin: 12px 0 0; }
+.contact-canal > .lien-discret { margin-top: 4px; }
 .contact-revoir { margin-top: 12px; }
 .contact-revoir-liste { margin: 0; padding-left: 1.2em; }
 .contact-revoir-liste li { margin-bottom: 6px; }
 .contact-revoir-liste small { color: var(--couleur-texte-doux); font-size: 0.875rem; }
-.contact-journal-bloc { margin: 24px 0 16px; }
-.contact-journal-bloc h2 { margin-top: 0; }
 .contact-journal { list-style: none; padding: 0; margin: 0 0 12px; }
 .contact-journal li { padding: 12px 0; border-bottom: 1px solid var(--couleur-bordure); }
 .contact-journal-entete { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 8px; }
@@ -1033,3 +1038,77 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .contact-points { margin: 0; padding-left: 1.2em; }
 .contact-points li { margin-bottom: 6px; }
 .carte-titre .icone { vertical-align: -3px; margin-right: 6px; color: var(--couleur-principale); }
+
+/* Titres de partie de l'écran Contacter et de l'accueil : Lora + filet torii */
+.contact-section, .accueil-section { margin: 28px 0 12px; font-size: 1.3rem; }
+.contact-section::after, .accueil-section::after {
+  content: ""; display: block; width: 40px; height: 3px; margin-top: 6px; background: var(--couleur-torii);
+}
+
+/* « Message pré-écrit » : bouton qui déplie la liste des motifs du canal */
+.contact-fleche { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+[aria-expanded="true"] > .contact-fleche, details[open] > summary > .contact-fleche { transform: rotate(180deg); }
+.contact-predefini[aria-expanded="true"] { background: var(--couleur-principale); color: #fff; }
+.contact-motifs { margin: 12px 0 0; }
+.contact-motifs .menu-aide { margin: 0 0 8px; }
+.contact-motifs-liste {
+  list-style: none; margin: 0; padding: 0;
+  border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-bouton); background: #fff;
+}
+.contact-motifs-liste li + li { border-top: 1px solid var(--couleur-bordure); }
+.contact-motif {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 52px; padding: 10px 12px;
+  border: 0; background: none; color: var(--couleur-texte);
+  font: inherit; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer;
+}
+.contact-motif .icone { color: var(--couleur-principale); }
+.contact-motif:hover { background: var(--couleur-carte); }
+
+/* Ouverture douce des blocs dépliés (motifs, retard) */
+.contact-motifs:not([hidden]), .contact-deplie:not([hidden]) { animation: deplier 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes deplier { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Blocs repliables (première séance, derniers échanges) */
+.contact-details { padding: 0; }
+.contact-details > summary {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 56px; padding: 12px 16px;
+  font-family: var(--police-titres); font-weight: 600; font-size: 1.15rem; color: var(--couleur-texte);
+  list-style: none; cursor: pointer;
+}
+.contact-details > summary::-webkit-details-marker { display: none; }
+.contact-details > summary > span { flex-grow: 1; }
+.contact-details > summary > .icone:first-child { color: var(--couleur-principale); }
+.contact-details > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.contact-details[open] { padding-bottom: 16px; }
+.contact-details > #contact-journal { margin-top: 0; }
+
+/* Accueil : quatre raccourcis ronds sous le bouton de rendez-vous */
+.raccourcis {
+  list-style: none; margin: 0 0 20px; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+}
+.raccourci {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-height: 48px; color: var(--couleur-texte); font-size: 0.9rem; font-weight: 700;
+  text-align: center; text-decoration: none;
+}
+.raccourci-rond {
+  display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--couleur-carte); border: 1px solid var(--couleur-bordure);
+  color: var(--couleur-principale); transition: background 0.2s, border-color 0.2s;
+}
+.raccourci:hover .raccourci-rond, .raccourci:active .raccourci-rond { background: var(--couleur-bois-clair); border-color: var(--couleur-bordure-champ); }
+
+/* Accueil : « Pour vous » et « Le cabinet » */
+.accueil-liste { list-style: none; margin: 0; padding: 0; }
+.accueil-liste .carte { margin-bottom: 8px; }
+.accueil-presentation p { margin: 0 0 10px; color: var(--couleur-texte-doux); }
+.accueil-adresse { display: flex; gap: 8px; align-items: flex-start; }
+.accueil-adresse .icone { margin-top: 3px; color: var(--couleur-principale); }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-fleche, .raccourci-rond { transition: none; }
+  .contact-motifs:not([hidden]), .contact-deplie:not([hidden]) { animation: none; }
+}

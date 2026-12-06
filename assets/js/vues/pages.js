@@ -6,9 +6,13 @@ import { chargerJSON, echapper, bandeau } from '../app.js';
 import { blocInstallation } from '../installation.js';
 import { icone } from '../icones.js';
 import { ongletsInfos } from './parametres.js';
+import { carnetDisponible } from './menu.js';
 
 export async function afficherInfos() {
-  const cabinet = await chargerJSON('config/cabinet.json');
+  const [cabinet, carnet] = await Promise.all([
+    chargerJSON('config/cabinet.json'),
+    carnetDisponible().catch(() => false),
+  ]);
 
   // Infos pratiques de config/cabinet.json (une ligne vide n'est pas affichée)
   const infos = cabinet.infosPratiques || {};
@@ -38,6 +42,8 @@ export async function afficherInfos() {
 
     <a class="carte lien-menu" href="#dietetique">${icone('feuille')}<span><strong>Diététique</strong>
       <small>Aliments de saison, compléments alimentaires et menus de la semaine.</small></span>${icone('chevron', 'icone-petite')}</a>
+    ${carnet ? `<a class="carte lien-menu" href="#carnet">${icone('document')}<span><strong>Mon carnet</strong>
+      <small>Vos listes de courses et vos recettes favorites.</small></span>${icone('chevron', 'icone-petite')}</a>` : ''}
 
     <div class="carte">
       <h2 class="carte-titre">Installer l'application</h2>

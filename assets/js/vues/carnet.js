@@ -24,7 +24,7 @@ function ecrireCoches(coches) {
   try { localStorage.setItem(CLE_COCHES, JSON.stringify(coches)); } catch (e) { /* cases non gardées */ }
 }
 
-const ENTETE = { surtitre: 'Votre alimentation' };
+const ENTETE = { surtitre: 'Votre alimentation', retour: { adresse: '#infos', libelle: 'Infos' } };
 
 // Quantités modifiables (v26.1) : seulement une fois les textes de textesModes validés
 const textesCarnet = (menu) => (estVisible(menu.textesModes)
