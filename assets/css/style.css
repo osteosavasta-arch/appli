@@ -269,6 +269,14 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 }
 .tuile .icone { color: var(--couleur-principale); }
 .tuile-verte .icone { color: var(--couleur-plante); }
+/* Conseils pratiques : trois tuiles identiques, carrées, côte à côte */
+.tuiles-conseils { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tuile-conseil {
+  aspect-ratio: 1; min-height: 0; padding: 12px 8px;
+  align-items: center; justify-content: center; gap: 10px; text-align: center;
+}
+.tuile-conseil .icone { width: 28px; height: 28px; }
+.tuile-conseil span { font-family: var(--police-titres); font-weight: 600; font-size: 1.05rem; }
 .tuile-bientot {
   background: var(--couleur-fond);
   border-style: dashed;
@@ -1081,6 +1089,11 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .contact-details > :not(summary) { margin-left: 16px; margin-right: 16px; }
 .contact-details[open] { padding-bottom: 16px; }
 .contact-details > #contact-journal { margin-top: 0; }
+
+/* Accueil : Prendre rendez-vous et Je suis en retard */
+.accueil-actions { margin: 0 0 16px; }
+.accueil-actions .bouton { width: 100%; }
+.accueil-mention { margin: 8px 0 12px; color: var(--couleur-texte-doux); font-size: 0.95rem; }
 
 /* Accueil : « Le cabinet » */
 .accueil-presentation p { margin: 0 0 10px; color: var(--couleur-texte-doux); }

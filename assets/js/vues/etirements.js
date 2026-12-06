@@ -29,7 +29,7 @@ export async function afficherEtirements(parametre) {
   }).join('');
 
   return `
-    ${enteteConseils('etirements')}
+    ${enteteConseils('Étirements')}
     ${onglets}
     ${sections}
     <p class="note-tiers">

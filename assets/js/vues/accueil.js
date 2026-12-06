@@ -1,21 +1,31 @@
 /* Écran d'accueil (direction « La salle de soins »), court comme une fiche de cabinet :
-   photo de la salle, identité, encart « ouvert / fermé », rappel de consultation,
-   puis le cabinet (présentation, avis, partage).
-   Chaque chose a un seul endroit : rendez-vous dans le menu du bas, contacts dans
-   « Contacter », étirements et diététique dans « Conseils pratiques »,
+   photo de la salle, identité, encart « ouvert / fermé », « Prendre rendez-vous »
+   (seul bouton plein), « Je suis en retard » (ouvre le choix des minutes dans Contacter),
+   rappel de consultation, puis le cabinet (présentation, avis, partage).
+   Le reste a un seul endroit : contacts dans « Contacter », étirements et diététique dans « Conseils pratiques »,
    adresse, tarif, première séance et installation dans « Infos ». */
 
 import { chargerJSON, estVisible, marqueRelecture, echapper } from '../app.js';
 import { blocRappel } from '../rappel.js';
+import { icone } from '../icones.js';
 import { blocStatutAccueil } from './contacter.js';
 
 export async function afficherAccueil() {
-  const [cabinet, liens, rappel, statut] = await Promise.all([
+  const [cabinet, liens, contact, rappel, statut] = await Promise.all([
     chargerJSON('config/cabinet.json'),
     chargerJSON('config/liens.json'),
+    chargerJSON('config/contact.json'),
     blocRappel(),
     blocStatutAccueil(),
   ]);
+
+  // Prendre rendez-vous (bouton plein) et Je suis en retard (bouton bordé)
+  const actions = `
+    <div class="accueil-actions">
+      <a class="bouton bouton-secondaire" href="${echapper(liens.rendezVous.url)}" target="_blank" rel="noopener">${icone('agenda', 'icone-petite')}${echapper(liens.rendezVous.libelle)}</a>
+      <p class="accueil-mention">${echapper(contact.horaires.mentionRendezVous)}</p>
+      ${estVisible(contact.retard) ? `<a class="bouton bouton-contour" href="#contacter/retard">${icone('horloge', 'icone-petite')}${echapper(contact.retard.bouton)}</a>` : ''}
+    </div>`;
 
   // La présentation ne s'affiche que si elle est validée
   let presentation = '';
@@ -45,6 +55,7 @@ export async function afficherAccueil() {
     <p class="accueil-qualite">${echapper(cabinet.profession)} · ${echapper(cabinet.ville)}</p>
 
     ${statut}
+    ${actions}
 
     ${rappel}
 

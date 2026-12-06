@@ -11,7 +11,7 @@
 import { chargerJSON, estVisible, marqueRelecture, echapper, bandeau, adresseRetourDietetique } from '../app.js';
 import { icone } from '../icones.js';
 import { enteteConseils } from './conseils.js';
-import { menuDisponible, carnetDisponible } from './menu.js';
+import { menuDisponible } from './menu.js';
 
 const NOMS_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
   'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -250,13 +250,13 @@ document.addEventListener('change', (evenement) => {
   location.hash = cle ? `saison/${cle}` : 'saison';
 });
 
-/* Sous l'en-tête « Conseils pratiques », deux pastilles, chacune avec son adresse :
+/* En-tête « Conseils pratiques · Diététique », puis deux pastilles, chacune avec son adresse :
    #dietetique (ou #dietetique/fer…) → Apports alimentaires ; #dietetique/complements → Compléments */
 function onglets(actif) {
   const onglet = (cle, adresse, libelle) =>
     `<li><a href="#${adresse}" ${actif === cle ? 'aria-current="true"' : ''}>${libelle}</a></li>`;
   return `
-    ${enteteConseils('dietetique')}
+    ${enteteConseils('Diététique')}
     <ul class="onglets" aria-label="Rubriques de diététique">
       ${onglet('apports', 'dietetique', 'Aliments')}
       ${onglet('complements', 'dietetique/complements', 'Compléments')}
@@ -275,15 +275,14 @@ export async function afficherDietetique(parametre) {
   // Anciennes adresses #dietetique/fer : le répertoire de saison, filtré sur le nutriment
   if (parametre) return afficherSaison(parametre);
 
-  const [avecMenu, avecCarnet] = await Promise.all([menuDisponible(), carnetDisponible().catch(() => false)]);
+  const avecMenu = await menuDisponible();
   const carte = (adresse, nomIcone, titre, aide) => `
     <a class="carte lien-menu" href="${adresse}">${icone(nomIcone)}<span><strong>${echapper(titre)}</strong>
       <small>${echapper(aide)}</small></span>${icone('chevron', 'icone-petite')}</a>`;
   return `
     ${onglets('apports')}
     ${carte('#saison', 'feuille', 'Répertoire des aliments de saison', 'Fruits et légumes du mois, viandes, poissons et œufs, avec leurs apports.')}
-    ${avecMenu ? carte('#menu', 'agenda', 'Préparer les menus de la semaine', 'Choisissez vos aliments ou vos recettes : menus de la semaine et liste de courses.') : ''}
-    ${avecCarnet ? carte('#carnet', 'document', 'Mon carnet', 'Vos listes de courses et vos recettes favorites.') : ''}`;
+    ${avecMenu ? carte('#menu', 'agenda', 'Préparer les menus de la semaine', 'Choisissez vos aliments ou vos recettes : menus de la semaine et liste de courses.') : ''}`;
 }
 
 /** Répertoire des aliments de saison (#saison, #saison/fer). */

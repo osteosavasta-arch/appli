@@ -8,6 +8,7 @@
 
 import { afficherAccueil } from './vues/accueil.js';
 import { afficherEtirements } from './vues/etirements.js';
+import { afficherConseils } from './vues/conseils.js';
 import { afficherDietetique, afficherSaison, afficherAliment, afficherComplement } from './vues/dietetique.js';
 import { afficherInfos, afficherPageTexte, afficherJournal, activerJournal } from './vues/pages.js';
 import { afficherMenu, activerMenu } from './vues/menu.js';
@@ -88,6 +89,7 @@ const ecrans = {
   // Calendrier saisonnier désactivé pour le moment (fichiers conservés :
   // assets/js/vues/calendrier.js et data/calendrier.json). Pour le remettre,
   // réimporter afficherCalendrier et ajouter : 'calendrier': afficherCalendrier,
+  'conseils': afficherConseils,
   'etirements': afficherEtirements,
   'dietetique': afficherDietetique,
   'saison': afficherSaison,
