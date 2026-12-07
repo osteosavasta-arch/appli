@@ -1090,6 +1090,18 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .contact-details[open] { padding-bottom: 16px; }
 .contact-details > #contact-journal { margin-top: 0; }
 
+/* « Mon nom dans les messages » (facultatif) */
+.contact-identite > summary small { display: block; font-family: var(--police-texte); font-weight: 400; font-size: 0.875rem; color: var(--couleur-texte-doux); }
+.contact-identite .menu-aide { margin-top: 0; }
+.contact-identite-champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.contact-identite input {
+  width: 100%; min-height: 48px; padding: 0 10px;
+  border: 1px solid var(--couleur-bordure-champ); border-radius: var(--rayon-bouton);
+  background: #fff; color: var(--couleur-texte); font: inherit; font-size: 1rem; font-weight: 400;
+}
+.contact-identite-apercu { margin: 10px 0 0; color: var(--couleur-texte-doux); font-size: 0.95rem; }
+.contact-identite-apercu:empty { display: none; }
+
 /* Accueil : Prendre rendez-vous et Je suis en retard */
 .accueil-actions { margin: 0 0 16px; }
 .accueil-actions .bouton { width: 100%; }

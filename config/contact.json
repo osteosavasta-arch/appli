@@ -36,6 +36,13 @@
     "minutes": [5, 10, 15, 20],
     "message": "Bonjour, je suis en route pour mon rendez-vous, j'aurai environ {minutes} minutes de retard. Merci de votre compréhension."
   },
+  "identite": {
+    "titre": "Mon nom dans les messages",
+    "facultatif": "facultatif",
+    "aide": "Si vous le souhaitez, indiquez votre prénom et votre nom : ils seront ajoutés au début de vos messages au cabinet (SMS, WhatsApp, e-mail). Ils restent seulement sur ce téléphone.",
+    "presentation": "Bonjour, c'est {nom}. ",
+    "effacer": "Effacer mon nom"
+  },
   "journal": {
     "titre": "Mes derniers échanges",
     "aide": "Chaque fois que vous contactez le cabinet depuis l'application, la date est notée ici, seulement sur ce téléphone. Vous pouvez y ajouter une note (ce qui a été convenu, une date à retenir).",

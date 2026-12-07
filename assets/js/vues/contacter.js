@@ -9,9 +9,12 @@
    - « Revoir » : SMS et WhatsApp ouvrent la conversation avec le cabinet dans l'appli
      du téléphone (avec tout l'historique) ; pour les appels et les e-mails, le navigateur
      n'y a pas accès : l'appli montre ceux passés depuis l'appli (journal local) ;
+   - « Mon nom dans les messages » (facultatif) : prénom et nom ajoutés au début des messages
+     (« Bonjour, c'est Marie Dupont. … ») et à l'objet des e-mails ;
    - mes derniers échanges, fiche contact.
-   Rien n'est envoyé : le journal des échanges reste dans le téléphone
-   (stockage local « osteo-savasta-echanges »), déclaré dans pages/confidentialite.md.
+   Rien n'est envoyé : le journal des échanges et le nom restent dans le téléphone
+   (stockage local « osteo-savasta-echanges » et « osteo-savasta-identite »),
+   déclarés dans pages/confidentialite.md.
    Textes : config/contact.json ; numéros et e-mail : config/liens.json.
    ========================================================= */
 
@@ -19,6 +22,7 @@ import { chargerJSON, estVisible, marqueRelecture, echapper, bandeau } from '../
 import { icone } from '../icones.js';
 
 const CLE_ECHANGES = 'osteo-savasta-echanges';
+const CLE_IDENTITE = 'osteo-savasta-identite';
 const MAX_ECHANGES = 30;
 const ICONES_CANAUX = { appel: 'telephone', sms: 'message', whatsapp: 'bulle', email: 'enveloppe' };
 const FORMAT_DATE = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
@@ -53,6 +57,37 @@ function noterEchange(canal, motif) {
   ecrireEchanges(liste);
 }
 
+/* ---------- Mon nom dans les messages (facultatif, stockage local) ---------- */
+export function lireIdentite() {
+  try {
+    const identite = JSON.parse(localStorage.getItem(CLE_IDENTITE));
+    return { prenom: String(identite?.prenom || ''), nom: String(identite?.nom || '') };
+  } catch (erreur) {
+    return { prenom: '', nom: '' };
+  }
+}
+
+function ecrireIdentite(identite) {
+  const propre = { prenom: identite.prenom.trim().slice(0, 60), nom: identite.nom.trim().slice(0, 60) };
+  try {
+    if (propre.prenom || propre.nom) localStorage.setItem(CLE_IDENTITE, JSON.stringify(propre));
+    else localStorage.removeItem(CLE_IDENTITE);
+  } catch (erreur) {
+    window.JournalOsteo?.noter('stockage', `Nom non enregistré : ${erreur?.message || erreur}`, 'contacter.js');
+  }
+}
+
+const nomComplet = () => { const { prenom, nom } = lireIdentite(); return [prenom, nom].map((t) => t.trim()).filter(Boolean).join(' '); };
+
+/** « Bonjour, je souhaite… » devient « Bonjour, c'est Marie Dupont. Je souhaite… » (rien ne change sans nom). */
+function personnaliser(contact, message) {
+  const nom = nomComplet();
+  if (!nom || !contact.identite?.presentation) return message;
+  const intro = contact.identite.presentation.replace('{nom}', nom);
+  const suite = message.replace(/^\s*Bonjour\s*,?\s*/i, '');
+  return `${intro}${suite.charAt(0).toUpperCase()}${suite.slice(1)}`;
+}
+
 /* ---------- Ouvert ou fermé (heure de la France) ---------- */
 function heureFrance(maintenant = new Date()) {
   const texte = maintenant.toLocaleString('en-US', { timeZone: 'Europe/Paris' });
@@ -79,9 +114,24 @@ export function lienItineraire(cabinet) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
 }
 
+/** Lien SMS ou WhatsApp qui ouvre l'appli du téléphone avec le message (signé si le patient a donné son nom). */
+function lienMessage(liens, contact, canal, message) {
+  const texte = personnaliser(contact, message);
+  return canal === 'sms' ? lienSms(liens, texte) : lienWhatsapp(liens, texte);
+}
+
 function lienRetard(liens, contact, canal) {
-  const message = contact.retard.message.replace('{minutes}', minutesRetard);
-  return canal === 'sms' ? lienSms(liens, message) : lienWhatsapp(liens, message);
+  return lienMessage(liens, contact, canal, contact.retard.message.replace('{minutes}', minutesRetard));
+}
+
+/** Recalcule les liens de l'écran (après un changement de nom ou de minutes de retard). */
+function majLiens(ecran, contact, liens) {
+  const motifs = motifsVisibles(contact);
+  ecran.querySelectorAll('a[data-ecrire]').forEach((a) => { a.href = lienMessage(liens, contact, a.dataset.ecrire, ''); });
+  ecran.querySelectorAll('a.contact-motif[data-motif]').forEach((a) => {
+    a.href = lienMessage(liens, contact, a.dataset.noter, motifs[Number(a.dataset.motif)]?.message || '');
+  });
+  ecran.querySelectorAll('a[data-retard-lien]').forEach((a) => { a.href = lienRetard(liens, contact, a.dataset.retardLien); });
 }
 
 /* ---------- Morceaux d'affichage ---------- */
@@ -120,7 +170,7 @@ function htmlMotifs(canal, contact, liens) {
     if (canal === 'email') {
       return `<li><button type="button" class="contact-motif" data-email data-motif="${i}">${contenu}</button></li>`;
     }
-    const href = canal === 'sms' ? lienSms(liens, motif.message) : lienWhatsapp(liens, motif.message);
+    const href = lienMessage(liens, contact, canal, motif.message);
     const cible = canal === 'whatsapp' ? ' target="_blank" rel="noopener"' : '';
     return `<li><a class="contact-motif" href="${echapper(href)}"${cible} data-noter="${canal}" data-motif="${i}">${contenu}</a></li>`;
   }).join('');
@@ -138,10 +188,10 @@ function htmlCanalEcrit(canal, contact, liens) {
   let ecrire;
   let revoir;
   if (canal === 'sms') {
-    ecrire = `<a class="bouton bouton-contour" href="${echapper(lienSms(liens, ''))}" data-noter="sms">${echapper(c.action)}</a>`;
+    ecrire = `<a class="bouton bouton-contour" href="${echapper(lienMessage(liens, contact, 'sms', ''))}" data-noter="sms" data-ecrire="sms">${echapper(c.action)}</a>`;
     revoir = `<a class="lien-discret" href="${echapper(lienSms(liens, ''))}">${echapper(c.revoir)}</a>`;
   } else if (canal === 'whatsapp') {
-    ecrire = `<a class="bouton bouton-contour" href="${echapper(lienWhatsapp(liens, ''))}" target="_blank" rel="noopener" data-noter="whatsapp">${echapper(c.action)}</a>`;
+    ecrire = `<a class="bouton bouton-contour" href="${echapper(lienMessage(liens, contact, 'whatsapp', ''))}" target="_blank" rel="noopener" data-noter="whatsapp" data-ecrire="whatsapp">${echapper(c.action)}</a>`;
     revoir = `<a class="lien-discret" href="${echapper(liens.renseignements.whatsapp.url)}" target="_blank" rel="noopener">${echapper(c.revoir)}</a>`;
   } else {
     ecrire = `<button type="button" class="bouton bouton-contour" data-email>${echapper(c.action)}</button>`;
@@ -194,6 +244,34 @@ function htmlRetard(contact, liens) {
     </div>`;
 }
 
+/** Bloc replié « Mon nom dans les messages » : prénom et nom, facultatifs. */
+function htmlIdentite(contact) {
+  const t = contact.identite;
+  if (!t) return '';
+  const { prenom, nom } = lireIdentite();
+  return `
+    <details class="carte contact-details contact-identite" id="identite">
+      <summary>${icone('fiche', 'icone-petite')}<span>${echapper(t.titre)}<small class="js-identite-resume">${echapper(resumeIdentite(contact))}</small></span>${icone('chevronBas', 'icone-petite contact-fleche')}</summary>
+      <p class="menu-aide">${echapper(t.aide)}</p>
+      <div class="contact-identite-champs">
+        <label class="contact-note">Prénom
+          <input type="text" data-identite="prenom" value="${echapper(prenom)}" autocomplete="given-name" autocapitalize="words" maxlength="60">
+        </label>
+        <label class="contact-note">Nom
+          <input type="text" data-identite="nom" value="${echapper(nom)}" autocomplete="family-name" autocapitalize="words" maxlength="60">
+        </label>
+      </div>
+      <p class="contact-identite-apercu js-identite-apercu">${echapper(apercuIdentite(contact))}</p>
+      <button type="button" class="lien-discret" data-effacer-identite>${echapper(t.effacer)}</button>
+    </details>`;
+}
+
+const resumeIdentite = (contact) => nomComplet() || contact.identite.facultatif;
+const apercuIdentite = (contact) => {
+  const nom = nomComplet();
+  return nom ? `Exemple : « ${contact.identite.presentation.replace('{nom}', nom).trim()} »` : '';
+};
+
 function htmlJournal(contact) {
   const echanges = lireEchanges();
   const titres = Object.fromEntries(Object.entries(contact.canaux).map(([cle, c]) => [cle, c.titre]));
@@ -243,6 +321,7 @@ export async function afficherContacter(parametre) {
       ${htmlCanalAppel(contact, liens)}
 
       <h2 class="contact-section" id="ecrire">${echapper(s.ecrire)}</h2>
+      ${htmlIdentite(contact)}
       <ul class="contact-canaux">
         ${['sms', 'whatsapp', 'email'].map((canal) => htmlCanalEcrit(canal, contact, liens)).join('')}
       </ul>
@@ -298,7 +377,7 @@ export async function activerContacter(zone) {
     if (minutes) {
       minutesRetard = Number(minutes.dataset.minutes);
       ecran.querySelectorAll('[data-minutes]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.minutes) === minutesRetard)));
-      ecran.querySelectorAll('[data-retard-lien]').forEach((a) => { a.href = lienRetard(liens, contact, a.dataset.retardLien); });
+      majLiens(ecran, contact, liens);
       return;
     }
 
@@ -320,9 +399,11 @@ export async function activerContacter(zone) {
     if (email) {
       const motif = email.dataset.motif !== undefined ? motifsVisibles(contact)[Number(email.dataset.motif)] : null;
       const adresse = `${liens.renseignements.email.identifiant}@${liens.renseignements.email.domaine}`;
-      const objet = motif ? motif.objet : liens.renseignements.email.objet;
+      const nom = nomComplet();
+      const objet = `${motif ? motif.objet : liens.renseignements.email.objet}${nom ? ` – ${nom}` : ''}`;
+      const corps = personnaliser(contact, motif ? motif.message : '');
       noterEchange('email', motif ? motif.libelle : '');
-      location.href = `mailto:${adresse}?subject=${encodeURIComponent(objet)}${motif ? `&body=${encodeURIComponent(motif.message)}` : ''}`;
+      location.href = `mailto:${adresse}?subject=${encodeURIComponent(objet)}${corps ? `&body=${encodeURIComponent(corps)}` : ''}`;
       setTimeout(rafraichir, 300);
       return;
     }
@@ -334,6 +415,12 @@ export async function activerContacter(zone) {
       else if (noter.dataset.motif !== undefined) motifTexte = motifsVisibles(contact)[Number(noter.dataset.motif)]?.libelle || '';
       noterEchange(noter.dataset.noter, motifTexte);
       setTimeout(rafraichir, 300); // le lien s'ouvre d'abord
+      return;
+    }
+
+    if (cible.closest('[data-effacer-identite]')) {
+      ecran.querySelectorAll('[data-identite]').forEach((champ) => { champ.value = ''; });
+      majIdentite();
       return;
     }
 
@@ -357,8 +444,20 @@ export async function activerContacter(zone) {
     }
   });
 
+  // Nom dans les messages : gardé à chaque frappe, liens mis à jour
+  const majIdentite = () => {
+    const valeur = (cle) => ecran.querySelector(`[data-identite="${cle}"]`)?.value || '';
+    ecrireIdentite({ prenom: valeur('prenom'), nom: valeur('nom') });
+    const resume = ecran.querySelector('.js-identite-resume');
+    if (resume) resume.textContent = resumeIdentite(contact);
+    const apercu = ecran.querySelector('.js-identite-apercu');
+    if (apercu) apercu.textContent = apercuIdentite(contact);
+    majLiens(ecran, contact, liens);
+  };
+
   // Notes : gardées à chaque frappe
   ecran.addEventListener('input', (evenement) => {
+    if (evenement.target.closest('[data-identite]')) { majIdentite(); return; }
     const champ = evenement.target.closest('[data-note]');
     if (!champ) return;
     const liste = lireEchanges();

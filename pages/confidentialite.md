@@ -4,7 +4,7 @@
 
 - Aucun compte à créer, aucun cookie, aucune publicité, aucune statistique de fréquentation.
 - L'application n'envoie aucune donnée au cabinet ni à un serveur.
-- Les seules informations que vous pouvez saisir (date de votre dernière consultation, menus de la semaine, recettes favorites, notes sur vos échanges avec le cabinet) restent dans votre téléphone.
+- Les seules informations que vous pouvez saisir (date de votre dernière consultation, menus de la semaine, recettes favorites, notes sur vos échanges avec le cabinet, votre nom pour signer vos messages) restent dans votre téléphone.
 - L'application n'a accès ni à vos appels, ni à vos SMS, ni à WhatsApp, ni à vos e-mails.
 
 ## Date de votre dernière consultation (facultatif)
@@ -29,6 +29,7 @@
 ## Mes derniers échanges (écran « Contacter le cabinet »)
 
 - Quand vous touchez « Appeler », « Écrire un SMS », « Écrire sur WhatsApp », « Écrire un e-mail » ou « Je suis en retard », l'application note dans votre téléphone (stockage local du navigateur) le moyen choisi, la date et l'heure, et le motif choisi le cas échéant. Elle ne sait pas si l'appel a abouti ni si le message a été envoyé, et n'en connaît pas le contenu.
+- « Mon nom dans les messages » est facultatif. Si vous indiquez votre prénom et votre nom, ils sont gardés dans votre téléphone (stockage local du navigateur) et ajoutés au début des messages que l'application prépare pour le cabinet (SMS, WhatsApp, e-mail). Ils ne sont transmis au cabinet que dans les messages que vous choisissez d'envoyer. « Effacer mon nom » les supprime.
 - Vous pouvez ajouter une note à chaque échange. Elle reste dans votre téléphone. Évitez d'y écrire des informations médicales détaillées si d'autres personnes utilisent votre téléphone.
 - 30 échanges au plus sont gardés, les plus anciens sont effacés. Vous pouvez supprimer un échange ou tout effacer à tout moment, ou effacer les données du site dans votre navigateur.
 - « Revoir nos SMS » et « Revoir nos messages » ouvrent la conversation avec le cabinet dans l'application SMS ou WhatsApp de votre téléphone. L'application Ostéo Savasta ne lit pas ces conversations.
