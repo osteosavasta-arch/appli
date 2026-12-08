@@ -3,12 +3,14 @@
    (seul bouton plein), « Je suis en retard » (ouvre le choix des minutes dans Contacter),
    rappel de consultation, puis le cabinet (présentation, avis, partage).
    Le reste a un seul endroit : contacts dans « Contacter », étirements et diététique dans « Conseils pratiques »,
-   adresse, tarif, première séance et installation dans « Infos ». */
+   adresse, tarif, première séance et installation dans « Infos ».
+   Exception : un encart « Installer » masquable, tant que l'appli n'est pas installée. */
 
 import { chargerJSON, estVisible, marqueRelecture, echapper } from '../app.js';
 import { blocRappel } from '../rappel.js';
 import { icone } from '../icones.js';
 import { blocStatutAccueil } from './contacter.js';
+import { encartInstallationAccueil } from '../installation.js';
 
 export async function afficherAccueil() {
   const [cabinet, liens, contact, rappel, statut] = await Promise.all([
@@ -56,6 +58,8 @@ export async function afficherAccueil() {
 
     ${statut}
     ${actions}
+
+    ${encartInstallationAccueil()}
 
     ${rappel}
 

@@ -28,6 +28,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Ostéo Savasta">
   <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Installation en un geste (Android, Chrome, Edge) : on garde la proposition du navigateur
+       dès qu'elle arrive, avant le chargement du reste (voir assets/js/installation.js) -->
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.propositionInstallation = e; });
+  </script>
   <!-- Journal des erreurs techniques : chargé avant tout le reste, pour noter aussi un démarrage raté -->
   <script src="assets/js/journal.js"></script>
 </head>
