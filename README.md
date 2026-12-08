@@ -126,6 +126,7 @@ Ces explications sont aussi dans l'appli, rubrique *Infos*.
 - **Le téléphone affiche une ancienne version** : fermez complètement l'appli et rouvrez-la (deux fois si besoin). Les textes (`.json`, `.md`) se mettent à jour tout seuls dès qu'il y a du réseau.
 - **J'ai modifié le code (fichiers `.html`, `.css`, `.js`)** : dans `sw.js`, augmentez le numéro de `VERSION` (`'v27.8'` → `'v27.9'`), sinon les téléphones garderont l'ancienne version. Si vous ajoutez un fichier de code ou une image, ajoutez-le aussi à la liste `FICHIERS_DE_BASE` de `sw.js` ; un nom de fichier qui n'existe pas dans cette liste empêche le mode hors ligne de s'installer.
 - **Diététique ne s'ouvre pas hors connexion** : normal tant qu'elle n'a jamais été ouverte avec du réseau sur ce téléphone (le fichier des aliments, 400 Ko, n'est téléchargé qu'à la première ouverture).
+- **Une croix rouge ✘ apparaît à côté d'une modification sur GitHub** : la vérification automatique a trouvé un problème (JSON invalide, fichier listé dans `sw.js` introuvable, ou `VERSION` oubliée). Cliquez sur la croix → *Details* : le message dit quel fichier corriger. Vous pouvez lancer la même vérification sur ordinateur avec `python3 scripts/verifier_publication.py origin/main`.
 
 ## 9. Relire les contenus avant validation (facultatif, sur ordinateur)
 
@@ -143,6 +144,7 @@ Sinon, relisez simplement les fichiers sur GitHub.
 index.html              page unique de l'appli
 manifest.webmanifest    nom, icône et couleurs pour l'installation
 sw.js                   mode hors ligne
+.github/workflows/      vérification automatique avant mise en ligne (scripts/verifier_publication.py)
 404.html                renvoie vers l'accueil si une adresse est inconnue
 assets/css/style.css    couleurs et mise en page (couleurs en haut du fichier)
 assets/js/              code de l'appli (commenté en français)
