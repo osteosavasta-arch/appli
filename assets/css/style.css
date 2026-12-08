@@ -1057,6 +1057,7 @@ html[data-sans-photo] .ouverture-photo { display: none; }
 .contact-predefini[aria-expanded="true"] { background: var(--couleur-principale); color: #fff; }
 .contact-motifs { margin: 12px 0 0; }
 .contact-motifs .menu-aide { margin: 0 0 8px; }
+.contact-avertissement { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--rayon); background: var(--couleur-rose); color: var(--couleur-texte); }
 .contact-motifs-liste {
   list-style: none; margin: 0; padding: 0;
   border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-bouton); background: #fff;

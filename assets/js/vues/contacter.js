@@ -321,6 +321,7 @@ export async function afficherContacter(parametre) {
       ${htmlCanalAppel(contact, liens)}
 
       <h2 class="contact-section" id="ecrire">${echapper(s.ecrire)}</h2>
+      ${estVisible(contact.avertissement) ? `<p class="contact-avertissement" role="note">${echapper(contact.avertissement.texte)}</p>` : ''}
       ${htmlIdentite(contact)}
       <ul class="contact-canaux">
         ${['sms', 'whatsapp', 'email'].map((canal) => htmlCanalEcrit(canal, contact, liens)).join('')}

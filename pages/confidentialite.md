@@ -57,7 +57,11 @@ L'application ne charge aucun service tiers tant que vous ne le demandez pas. Ce
 - **Itinéraire** ouvre Google Maps (l'application si elle est installée), qui reçoit l'adresse du cabinet et, si vous l'y autorisez, votre position : [règles de confidentialité de Google](https://policies.google.com/privacy).
 - **Vidéos d'étirements** : aucune image ni lecteur YouTube n'est chargé avant que vous touchiez « Lire la vidéo ». Le lecteur utilise alors le mode « confidentialité renforcée » de YouTube (youtube-nocookie.com). À partir de ce moment, YouTube (Google) reçoit des données techniques (adresse IP, appareil) et peut utiliser des traceurs. Les vidéos sont choisies par le cabinet. Voir les [conditions d'utilisation de YouTube](https://www.youtube.com/t/terms) et les [règles de confidentialité de Google](https://policies.google.com/privacy).
 
-Merci de ne pas envoyer d'informations médicales détaillées par message (SMS, WhatsApp ou e-mail).
+## Questions de santé
+
+- SMS, WhatsApp et e-mail ne sont pas des messageries de santé sécurisées. Merci de ne pas y décrire vos symptômes ni d'y envoyer d'informations médicales (comptes rendus, examens, traitements).
+- Pour une question sur votre santé après une séance, appelez le cabinet ou demandez à être rappelé(e) : le message pré-écrit « Être rappelé(e) après une séance » ne contient aucune information de santé, seulement vos disponibilités.
+- Les documents médicaux (radiographies, IRM, comptes rendus) sont à apporter lors de votre consultation.
 
 ## Hébergement
 
@@ -68,4 +72,4 @@ L'application est hébergée par GitHub Pages (GitHub, Inc.). Selon la documenta
 Pour toute question sur vos données : osteo.savasta@gmail.com.
 Vous pouvez aussi adresser une réclamation à la CNIL : [https://www.cnil.fr](https://www.cnil.fr).
 
-Dernière mise à jour : 4 décembre 2026
+Dernière mise à jour : 8 décembre 2026

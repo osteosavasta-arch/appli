@@ -2,6 +2,11 @@
   "_aide": "Écran « Contacter le cabinet » (#contacter). Les numéros et l'adresse e-mail viennent de config/liens.json ; les horaires et l'adresse de config/cabinet.json. Les blocs qui ont un statut ne s'affichent que s'il vaut \"validee\". Dans les messages, {minutes} est remplacé par le nombre de minutes choisi.",
   "titre": "Contacter le cabinet",
   "sections": { "ecrire": "Écrire au cabinet" },
+  "avertissement": {
+    "_aide": "Encadré affiché sous « Écrire au cabinet ». SMS, WhatsApp et e-mail ne sont pas des messageries de santé sécurisées : les questions de santé se règlent au téléphone.",
+    "statut": "validee",
+    "texte": "Une question sur votre santé après une séance ? Ne décrivez pas vos symptômes par SMS, WhatsApp ou e-mail : appelez le cabinet, ou choisissez « Être rappelé(e) après une séance » dans « Message pré-écrit »."
+  },
   "horaires": {
     "_aide": "Sert à afficher « Le cabinet est ouvert » ou « Le cabinet est fermé » (heure de la France). jours : 1 = lundi … 7 = dimanche. Les jours fériés et les congés ne sont pas pris en compte.",
     "jours": [1, 2, 3, 4, 5],
@@ -17,7 +22,7 @@
     "aide": "Touchez un motif : votre application s'ouvre avec le message déjà écrit, que vous pouvez modifier avant de l'envoyer.",
     "liste": [
       { "libelle": "Décaler ou annuler un rendez-vous", "objet": "Mon rendez-vous", "message": "Bonjour, je souhaite décaler ou annuler mon rendez-vous du " },
-      { "libelle": "Question après une séance", "objet": "Question après ma séance", "message": "Bonjour, j'ai une question à la suite de ma séance : " },
+      { "libelle": "Être rappelé(e) après une séance", "objet": "Demande de rappel après ma séance", "message": "Bonjour, pourriez-vous me rappeler au sujet de ma séance ? Je suis joignable de préférence : " },
       { "libelle": "Première consultation", "objet": "Première consultation", "message": "Bonjour, je souhaite venir pour une première consultation. " },
       { "libelle": "Facture ou attestation pour la mutuelle", "objet": "Facture pour ma mutuelle", "message": "Bonjour, pourriez-vous m'envoyer une facture pour ma mutuelle, pour ma séance du " },
       { "libelle": "Autre question", "objet": "Demande de renseignements", "message": "Bonjour, j'ai une question concernant le cabinet d'ostéopathie. " }
