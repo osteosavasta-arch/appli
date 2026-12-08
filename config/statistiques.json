@@ -1,4 +1,4 @@
 {
   "_aide": "Nom du site GoatCounter, entre guillemets, sans « .goatcounter.com » (exemple : \"osteo-savasta\"). Laisser vide (\"\") pour ne rien compter.",
-  "goatcounter": ""
+  "goatcounter": "osteo-savasta"
 }
