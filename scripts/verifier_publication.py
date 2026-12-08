@@ -32,7 +32,7 @@ SW = RACINE / "sw.js"
 
 # Fichiers qui ne font pas partie de l'appli installée sur les téléphones :
 # les modifier n'oblige pas à changer VERSION.
-HORS_APPLI = (".github/", "scripts/", "veille/", "README.md", ".gitignore",
+HORS_APPLI = (".github/", "scripts/", "veille/", "admin/", "README.md", ".gitignore",
               ".env.exemple", ".nojekyll", "404.html")
 # Les JSON et les pages texte sont rechargés depuis Internet à chaque ouverture.
 TOUJOURS_A_JOUR = (".json", ".md")

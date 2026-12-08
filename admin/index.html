@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page réservée au cabinet : jamais indexée, absente de l'appli des patients -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Tableau de bord · Appli Ostéo Savasta</title>
+  <link rel="icon" href="../assets/icones/icone-192.png" type="image/png">
+  <!--
+    Tableau de bord de l'appli (https://osteosavasta-arch.github.io/appli/admin/).
+
+    Ce que la page lit, sans aucune clé ni mot de passe :
+    - GoatCounter : compteurs publics (osteo-savasta.goatcounter.com/counter/…json),
+      seulement des totaux anonymes ; il faut avoir coché dans GoatCounter
+      « Allow adding visitor counts on your website » (Settings).
+    - GitHub : API publique du dépôt (vérification automatique, mise en ligne,
+      dernières modifications, propositions ouvertes). 60 lectures/heure par connexion.
+    - L'appli en ligne : sw.js (VERSION) et les fichiers JSON (contenus non validés).
+    - Cet appareil : version hors ligne installée et journal technique de l'appli
+      (localStorage), qui ne quittent jamais l'appareil.
+
+    Rien n'est enregistré ni envoyé par cette page. Aucun jeton dans le code :
+    le dépôt est public.
+  -->
+  <style>
+    @font-face { font-family: "Lato"; src: url("../assets/polices/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Lato"; src: url("../assets/polices/lato-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Lora"; src: url("../assets/polices/lora-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    :root {
+      --principale: #41546e; --accent: #b35a2c; --texte: #1f2a3a; --doux: #55606f;
+      --fond: #f4f1ec; --carte: #ffffff; --bordure: #e0d8cc;
+      --ok: #2e6b3a; --ok-fond: #e5f2e6; --alerte: #8a5300; --alerte-fond: #fdf0d9;
+      --erreur: #a12a1f; --erreur-fond: #fbe4e1; --neutre-fond: #eef0f3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --principale: #a9bcd6; --accent: #f0a77d; --texte: #eef1f5; --doux: #b5bdc8;
+        --fond: #161b22; --carte: #1f2630; --bordure: #333d4a;
+        --ok: #8fd19b; --ok-fond: #1d3324; --alerte: #f3c375; --alerte-fond: #3a2e17;
+        --erreur: #f29a90; --erreur-fond: #3d1f1c; --neutre-fond: #262e39;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 17px/1.45 "Lato", system-ui, sans-serif; color: var(--texte); background: var(--fond); }
+    header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    header { padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; justify-content: space-between; }
+    h1 { font: 600 1.6rem/1.2 "Lora", Georgia, serif; margin: 0; color: var(--principale); }
+    h2 { font: 600 1.2rem/1.2 "Lora", Georgia, serif; margin: 28px 0 12px; color: var(--principale); }
+    .sous-titre { margin: 4px 0 0; color: var(--doux); font-size: .95rem; }
+    button, .bouton { font: inherit; font-size: .95rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--bordure); background: var(--carte); color: var(--texte); cursor: pointer; text-decoration: none; display: inline-block; }
+    button:hover, .bouton:hover { border-color: var(--principale); }
+    button[aria-pressed="true"] { background: var(--principale); color: var(--carte); border-color: var(--principale); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .periodes { display: flex; gap: 6px; flex-wrap: wrap; }
+    .grille { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+    .grille-large { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .tuile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--carte); border: 1px solid var(--bordure); border-left: 6px solid var(--bordure); border-radius: 12px; color: inherit; text-decoration: none; min-height: 96px; }
+    a.tuile:hover { border-color: var(--principale); }
+    .tuile .etiquette { font-size: .9rem; color: var(--doux); }
+    .tuile .valeur { font-size: 1.9rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .tuile .detail { font-size: .88rem; color: var(--doux); }
+    .tuile .detail code { font-size: .85rem; }
+    .tuile .titre { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .ok { border-left-color: var(--ok); } .ok .etat { background: var(--ok-fond); color: var(--ok); }
+    .alerte { border-left-color: var(--alerte); } .alerte .etat { background: var(--alerte-fond); color: var(--alerte); }
+    .erreur { border-left-color: var(--erreur); } .erreur .etat { background: var(--erreur-fond); color: var(--erreur); }
+    .neutre { border-left-color: var(--principale); } .neutre .etat { background: var(--neutre-fond); color: var(--texte); }
+    .etat { font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+    .principale { border-left-color: var(--accent); }
+    .pleine { grid-column: 1 / -1; min-height: 0; }
+    ul.liste { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
+    ul.liste li { margin: 2px 0; }
+    ul.liste a { color: var(--principale); }
+    details.tuile summary { cursor: pointer; }
+    pre { white-space: pre-wrap; word-break: break-word; font-size: .8rem; background: var(--fond); padding: 8px; border-radius: 6px; max-height: 260px; overflow: auto; margin: 6px 0 0; }
+    .note { font-size: .88rem; color: var(--doux); margin: 8px 0 0; }
+    footer { padding: 28px 16px 40px; font-size: .85rem; color: var(--doux); }
+    .liens { display: flex; flex-wrap: wrap; gap: 8px; }
+    .masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Tableau de bord de l'appli</h1>
+      <p class="sous-titre" id="maj">Chargement…</p>
+    </div>
+    <button type="button" id="actualiser">Actualiser</button>
+  </header>
+
+  <main>
+    <section aria-labelledby="titre-usage">
+      <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px">
+        <h2 id="titre-usage">Utilisation (anonyme, GoatCounter)</h2>
+        <div class="periodes" role="group" aria-label="Période">
+          <button type="button" data-periode="7" aria-pressed="false">7 jours</button>
+          <button type="button" data-periode="30" aria-pressed="true">30 jours</button>
+          <button type="button" data-periode="365" aria-pressed="false">12 mois</button>
+          <button type="button" data-periode="0" aria-pressed="false">Depuis le début</button>
+        </div>
+      </div>
+      <div class="grille" id="compteurs" aria-live="polite"></div>
+      <p class="note" id="note-compteurs">Nombre de personnes (visiteurs uniques) par action, compté par GoatCounter. Les patients qui ont refusé les statistiques ne sont pas comptés. Touchez une tuile pour le détail dans GoatCounter.</p>
+    </section>
+
+    <section aria-labelledby="titre-sante">
+      <h2 id="titre-sante">État technique</h2>
+      <div class="grille grille-large" id="sante" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="titre-appareil">
+      <h2 id="titre-appareil">Sur cet appareil</h2>
+      <div class="grille grille-large" id="appareil"></div>
+    </section>
+
+    <section aria-labelledby="titre-liens">
+      <h2 id="titre-liens">Raccourcis</h2>
+      <nav class="liens" aria-labelledby="titre-liens">
+        <a class="bouton" href="../" target="_blank" rel="noopener">Ouvrir l'appli</a>
+        <a class="bouton" href="https://osteo-savasta.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>
+        <a class="bouton" href="https://github.com/osteosavasta-arch/appli" target="_blank" rel="noopener">Dépôt GitHub</a>
+        <a class="bouton" href="https://github.com/osteosavasta-arch/appli/actions" target="_blank" rel="noopener">Vérifications (Actions)</a>
+        <a class="bouton" href="https://github.com/osteosavasta-arch/appli/pulls" target="_blank" rel="noopener">Propositions (PR)</a>
+        <a class="bouton" href="https://github.com/osteosavasta-arch/appli/settings/pages" target="_blank" rel="noopener">Réglages Pages</a>
+        <a class="bouton" href="https://www.osteo-savasta.fr/" target="_blank" rel="noopener">Site du cabinet</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer>
+    Page réservée au cabinet, non indexée par Google et absente de l'appli des patients.
+    Elle ne contient aucune clé et n'enregistre rien : tout ce qu'elle affiche est déjà public, sauf la partie « Sur cet appareil », lue localement.
+  </footer>
+
+<script type="module">
+const DEPOT = 'osteosavasta-arch/appli';
+const GH = `https://api.github.com/repos/${DEPOT}`;
+const WEB = `https://github.com/${DEPOT}`;
+const BASE = new URL('../', location.href);
+const GOAT = 'https://osteo-savasta.goatcounter.com';
+
+// Actions comptées par l'appli (assets/js/statistiques.js)
+const COMPTEURS = [
+  { titre: 'Installations', chemins: ['installation'], principal: true },
+  { titre: 'Ouvertures (appli installée)', chemins: ['ouverture-appli-installee'], principal: true },
+  { titre: 'Ouvertures (navigateur)', chemins: ['ouverture-navigateur'] },
+  { titre: 'Prendre rendez-vous', chemins: ['rendez-vous'], principal: true },
+  { titre: 'Appels', chemins: ['contact-appel'] },
+  { titre: 'SMS', chemins: ['contact-sms'] },
+  { titre: 'WhatsApp', chemins: ['contact-whatsapp'] },
+  { titre: 'E-mails', chemins: ['contact-email'] },
+  { titre: '« Je suis en retard »', chemins: ['retard-sms', 'retard-whatsapp'] },
+];
+
+// Fichiers de contenu dont chaque élément porte un "statut"
+const CONTENUS = ['config/cabinet.json', 'config/contact.json', 'config/rappel.json',
+  'data/etirements.json', 'data/calendrier.json', 'data/complements.json',
+  'data/menu-semaine.json', 'data/fruits-legumes.json'];
+
+let periode = 30;
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dateFr = (d) => new Date(d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+function depuis(d) {
+  const min = Math.round((Date.now() - new Date(d)) / 60000);
+  if (min < 60) return `il y a ${min} min`;
+  if (min < 48 * 60) return `il y a ${Math.round(min / 60)} h`;
+  return `il y a ${Math.round(min / 1440)} j`;
+}
+
+function tuile({ titre, etat, classe = 'neutre', lien, html = '' }) {
+  const balise = lien ? 'a' : 'div';
+  const attrs = lien ? ` href="${esc(lien)}" target="_blank" rel="noopener"` : '';
+  return `<${balise} class="tuile ${classe}"${attrs}>
+    <span class="titre">${esc(titre)}${etat ? ` <span class="etat">${esc(etat)}</span>` : ''}</span>${html}</${balise}>`;
+}
+
+async function json(url, options) {
+  const r = await fetch(url, options);
+  if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; throw e; }
+  return r.json();
+}
+
+/* ---------- Compteurs GoatCounter (publics, sans clé) ---------- */
+async function compter(chemin) {
+  const p = new URLSearchParams();
+  if (periode) {
+    const debut = new Date(Date.now() - periode * 86400000);
+    p.set('start', debut.toISOString().slice(0, 10));
+  }
+  try {
+    const r = await json(`${GOAT}/counter/${encodeURIComponent(chemin)}.json?${p}`);
+    return Number(String(r.count).replace(/\D/g, '')) || 0;
+  } catch (e) {
+    if (e.status === 404) return 0; // aucune visite enregistrée pour cette action
+    throw e;
+  }
+}
+
+async function chargerCompteurs() {
+  const zone = $('#compteurs');
+  zone.innerHTML = COMPTEURS.map((c) => tuile({ titre: c.titre, html: '<span class="valeur">…</span>' })).join('');
+  const resultats = await Promise.allSettled(COMPTEURS.map((c) => Promise.all(c.chemins.map(compter))));
+  const echecs = resultats.filter((r) => r.status === 'rejected');
+  zone.innerHTML = COMPTEURS.map((c, i) => {
+    const r = resultats[i];
+    const valeur = r.status === 'fulfilled' ? r.value.reduce((a, b) => a + b, 0).toLocaleString('fr-FR') : '—';
+    return tuile({
+      titre: c.titre, classe: r.status === 'fulfilled' ? (c.principal ? 'principale' : 'neutre') : 'erreur',
+      lien: `${GOAT}/?filter=${encodeURIComponent(c.chemins[0])}`,
+      html: `<span class="valeur">${valeur}</span>`,
+    });
+  }).join('');
+  if (echecs.length === COMPTEURS.length) {
+    zone.insertAdjacentHTML('beforeend', tuile({
+      titre: 'Compteurs indisponibles', etat: 'à régler', classe: 'alerte pleine', lien: `${GOAT}/settings/main`,
+      html: `<span class="detail">Dans GoatCounter → Settings, cochez « Allow adding visitor counts on your website », puis Save. (Erreur : ${esc(echecs[0].reason?.message)})</span>`,
+    }));
+  }
+}
+
+/* ---------- État technique (GitHub public + appli en ligne) ---------- */
+function versionDe(texte) { return (texte.match(/const VERSION = '([^']+)'/) || [])[1] || '?'; }
+
+function etatRun(run) {
+  if (!run) return { etat: 'introuvable', classe: 'alerte' };
+  if (run.status !== 'completed') return { etat: 'en cours', classe: 'neutre' };
+  if (run.conclusion === 'success') return { etat: 'OK', classe: 'ok' };
+  return { etat: run.conclusion === 'failure' ? 'échec' : run.conclusion, classe: 'erreur' };
+}
+
+async function contenusNonValides() {
+  const trouves = [];
+  function parcourir(n, fichier) {
+    if (Array.isArray(n)) return n.forEach((x) => parcourir(x, fichier));
+    if (!n || typeof n !== 'object') return;
+    if ('statut' in n && n.statut !== 'validee') {
+      trouves.push({ fichier, nom: n.titre || n.nom || n.libelle || n.id || '(sans titre)', statut: n.statut });
+    }
+    Object.values(n).forEach((x) => parcourir(x, fichier));
+  }
+  await Promise.all(CONTENUS.map(async (f) => {
+    try { parcourir(await json(new URL(`${f}?t=${Date.now()}`, BASE), { cache: 'no-store' }), f); }
+    catch (e) { trouves.push({ fichier: f, nom: `fichier illisible (${e.message})`, statut: 'erreur' }); }
+  }));
+  return trouves;
+}
+
+async function chargerSante() {
+  const zone = $('#sante');
+  zone.innerHTML = tuile({ titre: 'Chargement…' });
+  const [runs, commits, prs, swEnLigne, swMain, contenus] = await Promise.allSettled([
+    json(`${GH}/actions/runs?per_page=30`),
+    json(`${GH}/commits?per_page=5`),
+    json(`${GH}/pulls?state=open&per_page=20`),
+    fetch(new URL(`sw.js?t=${Date.now()}`, BASE), { cache: 'no-store' }).then((r) => r.text()),
+    fetch(`https://raw.githubusercontent.com/${DEPOT}/main/sw.js?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.text()),
+    contenusNonValides(),
+  ]);
+  const html = [];
+  const liste = runs.status === 'fulfilled' ? runs.value.workflow_runs : [];
+
+  // 1. Vérification automatique sur main
+  const verif = liste.find((r) => r.path === '.github/workflows/verifier.yml' && r.head_branch === 'main');
+  const ev = runs.status === 'fulfilled' ? etatRun(verif) : { etat: 'GitHub injoignable', classe: 'alerte' };
+  html.push(tuile({
+    titre: 'Vérification automatique', ...ev, lien: verif?.html_url || `${WEB}/actions/workflows/verifier.yml`,
+    html: verif ? `<span class="detail">${dateFr(verif.created_at)} (${depuis(verif.created_at)})<br>« ${esc(verif.display_title)} »</span>` : '',
+  }));
+
+  // 2. Mise en ligne GitHub Pages
+  const pages = liste.find((r) => r.path === 'dynamic/pages/pages-build-deployment');
+  const ep = runs.status === 'fulfilled' ? etatRun(pages) : { etat: 'GitHub injoignable', classe: 'alerte' };
+  const dernierCommit = commits.status === 'fulfilled' ? commits.value[0] : null;
+  let enRetard = '';
+  if (pages && dernierCommit && pages.head_sha !== dernierCommit.sha && pages.status === 'completed') {
+    enRetard = '<br><strong>La dernière modification de main n\'est pas encore en ligne.</strong>';
+    ep.classe = 'alerte'; ep.etat = 'en attente';
+  }
+  html.push(tuile({
+    titre: 'Mise en ligne (Pages)', ...ep, lien: pages?.html_url || `${WEB}/actions`,
+    html: pages ? `<span class="detail">${dateFr(pages.created_at)} (${depuis(pages.created_at)}), version <code>${esc(pages.head_sha.slice(0, 7))}</code>${enRetard}</span>` : '',
+  }));
+
+  // 3. VERSION : en ligne / sur main / sur cet appareil
+  const vLigne = swEnLigne.status === 'fulfilled' ? versionDe(swEnLigne.value) : '?';
+  const vMain = swMain.status === 'fulfilled' ? versionDe(swMain.value) : '?';
+  const vAppareil = await versionAppareil();
+  const versionOk = vLigne === vMain && vLigne !== '?';
+  html.push(tuile({
+    titre: 'Version (sw.js)', etat: versionOk ? vLigne : 'écart', classe: versionOk ? 'ok' : 'alerte',
+    lien: `${WEB}/blob/main/sw.js`,
+    html: `<span class="detail">En ligne : <strong>${esc(vLigne)}</strong> · Sur main : <strong>${esc(vMain)}</strong><br>
+      Sur cet appareil : <strong>${esc(vAppareil || 'non installée')}</strong>${vAppareil && vAppareil !== vLigne ? ' (rouvrir l\'appli pour mettre à jour)' : ''}</span>`,
+  }));
+
+  // 4. Contenus non validés
+  if (contenus.status === 'fulfilled') {
+    const c = contenus.value;
+    html.push(tuile({
+      titre: 'Contenus non validés', etat: c.length ? String(c.length) : 'aucun', classe: c.length ? 'alerte' : 'ok',
+      lien: `${WEB}/tree/main/data`,
+      html: c.length
+        ? `<ul class="liste">${Object.entries(c.reduce((t, x) => ({ ...t, [x.fichier]: [...(t[x.fichier] || []), x] }), {}))
+          .map(([f, xs]) => `<li><strong>${esc(f)}</strong> : ${xs.length} ${esc(xs[0].statut)}<br><span class="detail">${esc(xs.slice(0, 4).map((x) => x.nom).join(', '))}${xs.length > 4 ? '…' : ''}</span></li>`).join('')}</ul>
+          <span class="detail">Non visibles par les patients tant que leur statut n'est pas « validee ».</span>`
+        : '<span class="detail">Tout ce qui est dans l\'appli est validé (statut « validee »).</span>',
+    }));
+  }
+
+  // 5. Propositions de modification ouvertes
+  if (prs.status === 'fulfilled') {
+    const p = prs.value;
+    html.push(tuile({
+      titre: 'Propositions à relire (PR)', etat: String(p.length), classe: p.length ? 'alerte' : 'ok', lien: `${WEB}/pulls`,
+      html: p.length ? `<ul class="liste">${p.map((x) => `<li>#${x.number} ${esc(x.title)}</li>`).join('')}</ul>` : '<span class="detail">Aucune proposition en attente.</span>',
+    }));
+  }
+
+  // 6. Dernières modifications
+  if (commits.status === 'fulfilled') {
+    html.push(tuile({
+      titre: 'Dernières modifications', classe: 'neutre', lien: `${WEB}/commits/main`,
+      html: `<ul class="liste">${commits.value.map((c) => `<li>${esc(c.commit.message.split('\n')[0].slice(0, 90))} <span class="detail">(${depuis(c.commit.committer.date)})</span></li>`).join('')}</ul>`,
+    }));
+  } else {
+    html.push(tuile({ titre: 'GitHub injoignable', etat: 'réessayer', classe: 'alerte', lien: 'https://www.githubstatus.com',
+      html: `<span class="detail">${esc(commits.reason?.message)} : limite de 60 lectures/heure atteinte ou pas de réseau.</span>` }));
+  }
+  zone.innerHTML = html.join('');
+}
+
+/* ---------- Cet appareil : version hors ligne et journal technique ---------- */
+async function versionAppareil() {
+  try {
+    const noms = await caches.keys();
+    const nom = noms.find((n) => n.startsWith('osteo-savasta-'));
+    return nom ? nom.replace('osteo-savasta-', '') : '';
+  } catch { return ''; }
+}
+
+function lireLocal(cle) { try { return localStorage.getItem(cle); } catch { return null; } }
+
+function chargerAppareil() {
+  let journal = [];
+  try { journal = JSON.parse(lireLocal('osteo-savasta-journal')) || []; } catch { journal = []; }
+  const derniers = journal.slice(-10).reverse();
+  const html = [tuile({
+    titre: 'Journal technique', etat: journal.length ? `${journal.length} erreur(s)` : 'vide',
+    classe: journal.length ? 'alerte' : 'ok', lien: new URL('#journal', BASE).href,
+    html: journal.length
+      ? `<span class="detail">Dernière : ${esc(derniers[0].date ? dateFr(derniers[0].date) : '')}</span><pre>${esc(derniers.map((e) => JSON.stringify(e)).join('\n'))}</pre>`
+      : '<span class="detail">Aucune erreur notée par l\'appli sur cet appareil. Pour le téléphone d\'un patient : lui demander d\'ouvrir Infos → Journal technique et de vous copier le texte.</span>',
+  })];
+  const refus = lireLocal('osteo-statistiques-refus') === '1';
+  const gpc = navigator.globalPrivacyControl === true;
+  html.push(tuile({
+    titre: 'Statistiques depuis cet appareil', etat: refus || gpc ? 'non comptées' : 'comptées',
+    classe: refus || gpc ? 'alerte' : 'ok',
+    html: `<span class="detail">${refus ? 'Case « Statistiques anonymes » décochée dans Infos.' : gpc ? 'Le navigateur demande à ne pas être suivi (GPC).' : 'Les ouvertures et contacts faits depuis cet appareil sont comptés (sauf sur ordinateur en localhost).'}
+      ${lireLocal('osteo-statistiques-installation-comptee') ? '<br>Installation de cet appareil déjà comptée.' : ''}</span>`,
+  }));
+  $('#appareil').innerHTML = html.join('');
+}
+
+async function toutCharger() {
+  $('#maj').textContent = 'Chargement…';
+  chargerAppareil();
+  await Promise.allSettled([chargerCompteurs(), chargerSante()]);
+  $('#maj').textContent = `Mis à jour le ${dateFr(Date.now())}`;
+}
+
+document.querySelectorAll('[data-periode]').forEach((b) => b.addEventListener('click', () => {
+  periode = Number(b.dataset.periode);
+  document.querySelectorAll('[data-periode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  chargerCompteurs();
+}));
+$('#actualiser').addEventListener('click', toutCharger);
+toutCharger();
+</script>
+</body>
+</html>
