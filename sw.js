@@ -9,10 +9,12 @@
    rechargés depuis Internet quand il y a du réseau.
    ========================================================= */
 
-const VERSION = 'v27.8';
+const VERSION = 'v27.9';
 const CACHE = `osteo-savasta-${VERSION}`;
 
-// Fichiers enregistrés dès l'installation
+// Fichiers enregistrés dès l'installation.
+// data/fruits-legumes.json (400 Ko) n'y est pas : il n'est téléchargé qu'à la première
+// ouverture de Diététique, puis gardé pour le hors ligne (voir « Contenus » plus bas).
 const FICHIERS_DE_BASE = [
   './',
   'index.html',
@@ -51,7 +53,6 @@ const FICHIERS_DE_BASE = [
   'config/rappel.json',
   'data/etirements.json',
   'data/complements.json',
-  'data/fruits-legumes.json',
   'data/menu-semaine.json',
   'pages/confidentialite.md',
   'pages/mentions-legales.md',
