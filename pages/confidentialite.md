@@ -2,8 +2,8 @@
 
 ## En résumé
 
-- Aucun compte à créer, aucun cookie, aucune publicité, aucune statistique de fréquentation.
-- L'application n'envoie aucune donnée au cabinet ni à un serveur.
+- Aucun compte à créer, aucun cookie, aucune publicité.
+- L'application compte seulement, de façon anonyme, ses ouvertures, ses installations et les boutons de contact touchés (voir « Statistiques anonymes »). Aucune information sur vous n'est envoyée au cabinet ni à un serveur.
 - Les seules informations que vous pouvez saisir (date de votre dernière consultation, menus de la semaine, recettes favorites, notes sur vos échanges avec le cabinet, votre nom pour signer vos messages) restent dans votre téléphone.
 - L'application n'a accès ni à vos appels, ni à vos SMS, ni à WhatsApp, ni à vos e-mails.
 
@@ -39,6 +39,22 @@
 ## Ce qui est enregistré automatiquement sur votre téléphone
 
 Pour fonctionner sans connexion, l'application garde sur votre téléphone une copie de ses propres pages (textes, images). Cette copie ne contient aucune information sur vous. Elle disparaît quand vous désinstallez l'application ou effacez les données du site.
+
+## Statistiques anonymes
+
+Pour savoir si l'application est utile, le cabinet compte de façon anonyme, avec l'outil GoatCounter (sans cookie) :
+
+- les ouvertures de l'application (installée ou dans le navigateur) ;
+- les installations : une seule fois par téléphone, à la première ouverture depuis l'écran d'accueil. Pour ne pas compter deux fois, l'application garde dans votre téléphone (stockage local du navigateur) une simple marque « déjà comptée » ;
+- les boutons touchés : « Prendre rendez-vous », « Appeler », SMS, WhatsApp, e-mail, « Je suis en retard ».
+
+Seul le nom de l'action est envoyé (par exemple « contact-sms »). Ne sont jamais envoyés : le motif choisi, votre nom, vos notes, vos dates, vos menus, ni le contenu d'un message. L'application ne sait pas si un rendez-vous a été pris, si un appel a abouti ou si un message a été envoyé.
+
+GoatCounter reçoit, comme tout site consulté, l'adresse IP et le type de navigateur. Il ne les enregistre pas : il les garde seulement en mémoire 8 heures, associés à un code au hasard, pour ne pas compter deux fois la même visite. Les chiffres sont des totaux, consultables par le cabinet seulement. Ces statistiques servent uniquement à mesurer la fréquentation de l'application (exemption de consentement prévue par la CNIL pour la mesure d'audience). Voir la [politique de confidentialité de GoatCounter](https://www.goatcounter.com/help/privacy).
+
+Vous pouvez refuser à tout moment : décochez « Participer aux statistiques anonymes » dans Infos → Vos données. Rien n'est compté non plus si votre navigateur demande de ne pas être suivi (Global Privacy Control).
+
+Les liens « Prendre rendez-vous » contiennent la mention « utm_source=appli » : elle indique seulement au site du cabinet que la visite vient de l'application.
 
 ## Journal technique
 

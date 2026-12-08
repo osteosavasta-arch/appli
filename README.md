@@ -124,7 +124,7 @@ Ces explications sont aussi dans l'appli, rubrique *Infos*.
 
 - **J'ai modifié un fichier et l'appli ne marche plus** : il manque probablement une virgule ou un guillemet. Ouvrez le fichier → bouton *History* → choisissez la version précédente pour la comparer, et corrigez. Vous pouvez aussi coller le contenu du fichier sur [jsonlint.com](https://jsonlint.com) pour trouver l'erreur.
 - **Le téléphone affiche une ancienne version** : fermez complètement l'appli et rouvrez-la (deux fois si besoin). Les textes (`.json`, `.md`) se mettent à jour tout seuls dès qu'il y a du réseau.
-- **J'ai modifié le code (fichiers `.html`, `.css`, `.js`)** : dans `sw.js`, augmentez le numéro de `VERSION` (`'v27.8'` → `'v27.9'`), sinon les téléphones garderont l'ancienne version. Si vous ajoutez un fichier de code ou une image, ajoutez-le aussi à la liste `FICHIERS_DE_BASE` de `sw.js` ; un nom de fichier qui n'existe pas dans cette liste empêche le mode hors ligne de s'installer.
+- **J'ai modifié le code (fichiers `.html`, `.css`, `.js`)** : dans `sw.js`, augmentez le numéro de `VERSION` (`'v28.0'` → `'v28.1'`), sinon les téléphones garderont l'ancienne version. Si vous ajoutez un fichier de code ou une image, ajoutez-le aussi à la liste `FICHIERS_DE_BASE` de `sw.js` ; un nom de fichier qui n'existe pas dans cette liste empêche le mode hors ligne de s'installer.
 - **Diététique ne s'ouvre pas hors connexion** : normal tant qu'elle n'a jamais été ouverte avec du réseau sur ce téléphone (le fichier des aliments, 400 Ko, n'est téléchargé qu'à la première ouverture).
 - **Une croix rouge ✘ apparaît à côté d'une modification sur GitHub** : la vérification automatique a trouvé un problème (JSON invalide, fichier listé dans `sw.js` introuvable, ou `VERSION` oubliée). Cliquez sur la croix → *Details* : le message dit quel fichier corriger. Vous pouvez lancer la même vérification sur ordinateur avec `python3 scripts/verifier_publication.py origin/main`.
 
@@ -162,4 +162,4 @@ veille/                 rapports produits par ces programmes
 
 ## Respect de la vie privée
 
-Aucun cookie, aucun compte, aucune statistique, aucune police ou bibliothèque chargée depuis un site tiers. Rien n'est envoyé au cabinet. YouTube, WhatsApp, la messagerie et la page de rendez-vous ne s'ouvrent que si la personne touche le bouton correspondant. La date de dernière consultation n'est gardée dans le téléphone que si la personne coche la case prévue.
+Aucun cookie, aucun compte, aucune police ou bibliothèque chargée depuis un site tiers. Seules des statistiques anonymes sont envoyées à GoatCounter (nom de l'action uniquement, voir `assets/js/statistiques.js` et `config/statistiques.json` ; vide = rien n'est envoyé ; refus possible dans Infos). YouTube, WhatsApp, la messagerie et la page de rendez-vous ne s'ouvrent que si la personne touche le bouton correspondant. La date de dernière consultation n'est gardée dans le téléphone que si la personne coche la case prévue.

@@ -2,7 +2,7 @@
   "_aide": "Modifiez uniquement le texte entre guillemets à droite des deux-points. Gardez les guillemets et les virgules. horairesReponse peut rester vide (\"\").",
   "rendezVous": {
     "libelle": "Prendre rendez-vous",
-    "url": "https://www.osteo-savasta.fr/prendre-rendez-vous"
+    "url": "https://www.osteo-savasta.fr/prendre-rendez-vous?utm_source=appli&utm_medium=application&utm_campaign=prendre-rendez-vous"
   },
   "telephone": {
     "libelle": "Appeler le cabinet",
