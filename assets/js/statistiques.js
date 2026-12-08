@@ -3,7 +3,9 @@
    But : savoir combien de téléphones installent l'appli et combien
    de contacts partent de l'appli (rendez-vous, appel, SMS, WhatsApp, e-mail).
 
-   Ce qui est envoyé : uniquement le nom de l'action (ex. « contact-sms »).
+   Ce qui est envoyé : uniquement le nom de l'action (ex. « contact-sms »),
+   et pour les ouvertures et installations le type d'appareil
+   (« telephone », « tablette » ou « ordinateur »).
    Jamais le motif, le nom saisi, une note, ni aucune donnée de santé.
    GoatCounter ne pose aucun cookie et n'enregistre ni l'adresse IP ni le navigateur.
 
@@ -63,14 +65,27 @@ export async function compter(nom, evenement = true) {
 }
 
 /* ---------- Ouverture de l'appli et installation ---------- */
-// Une ouverture par lancement, en séparant appli installée et navigateur.
-compter(appliInstallee() ? 'ouverture-appli-installee' : 'ouverture-navigateur', false);
+// Catégorie d'appareil seulement (téléphone, tablette ou ordinateur), devinée
+// sur place : ni modèle, ni marque, ni identifiant ne sont envoyés.
+function typeAppareil() {
+  const ua = navigator.userAgent || '';
+  const tactile = (navigator.maxTouchPoints || 0) > 1;
+  if (/iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))
+    || (/Macintosh/i.test(ua) && tactile)) return 'tablette'; // iPadOS se présente comme un Mac
+  if (/Mobi|iPhone|iPod|Android/i.test(ua)) return 'telephone';
+  return 'ordinateur';
+}
+const appareil = typeAppareil();
+
+// Une ouverture par lancement, en séparant appli installée et navigateur,
+// et par type d'appareil (ex. « ouverture-appli-installee-telephone »).
+compter(`${appliInstallee() ? 'ouverture-appli-installee' : 'ouverture-navigateur'}-${appareil}`, false);
 
 // Installation : comptée une seule fois par téléphone, à la première ouverture
 // depuis l'écran d'accueil (marche sur Android et sur iPhone).
 if (appliInstallee() && !lire(CLE_INSTALLATION) && !statistiquesRefusees()) {
   ecrire(CLE_INSTALLATION, '1');
-  compter('installation');
+  compter(`installation-${appareil}`);
 }
 
 /* ---------- Actions de contact ---------- */

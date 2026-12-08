@@ -44,13 +44,13 @@ Pour fonctionner sans connexion, l'application garde sur votre téléphone une c
 
 Pour savoir si l'application est utile, le cabinet compte de façon anonyme, avec l'outil GoatCounter (sans cookie) :
 
-- les ouvertures de l'application (installée ou dans le navigateur) ;
-- les installations : une seule fois par téléphone, à la première ouverture depuis l'écran d'accueil. Pour ne pas compter deux fois, l'application garde dans votre téléphone (stockage local du navigateur) une simple marque « déjà comptée » ;
+- les ouvertures de l'application (installée ou dans le navigateur), avec le type d'appareil : téléphone, tablette ou ordinateur ;
+- les installations : une seule fois par appareil, à la première ouverture depuis l'écran d'accueil, avec le type d'appareil (téléphone, tablette ou ordinateur). Pour ne pas compter deux fois, l'application garde dans votre téléphone (stockage local du navigateur) une simple marque « déjà comptée » ;
 - les boutons touchés : « Prendre rendez-vous », « Appeler », SMS, WhatsApp, e-mail, « Je suis en retard ».
 
-Seul le nom de l'action est envoyé (par exemple « contact-sms »). Ne sont jamais envoyés : le motif choisi, votre nom, vos notes, vos dates, vos menus, ni le contenu d'un message. L'application ne sait pas si un rendez-vous a été pris, si un appel a abouti ou si un message a été envoyé.
+Seuls le nom de l'action et, pour les ouvertures et installations, le type d'appareil sont envoyés (par exemple « contact-sms » ou « installation-tablette »). Le type d'appareil est déduit dans votre téléphone : ni le modèle, ni la marque, ni aucun identifiant ne sont transmis. Ne sont jamais envoyés : le motif choisi, votre nom, vos notes, vos dates, vos menus, ni le contenu d'un message. L'application ne sait pas si un rendez-vous a été pris, si un appel a abouti ou si un message a été envoyé.
 
-GoatCounter reçoit, comme tout site consulté, l'adresse IP et le type de navigateur. Il ne les enregistre pas : il les garde seulement en mémoire 8 heures, associés à un code au hasard, pour ne pas compter deux fois la même visite. Les chiffres sont des totaux, consultables par le cabinet seulement. Ces statistiques servent uniquement à mesurer la fréquentation de l'application (exemption de consentement prévue par la CNIL pour la mesure d'audience). Voir la [politique de confidentialité de GoatCounter](https://www.goatcounter.com/help/privacy).
+GoatCounter reçoit, comme tout site consulté, l'adresse IP et le type de navigateur. Il ne les enregistre pas : il les garde seulement en mémoire 8 heures, associés à un code au hasard, pour ne pas compter deux fois la même visite. Les chiffres sont uniquement des totaux (par exemple « 12 installations sur téléphone ce mois-ci »), sans rien qui permette de vous identifier. Ces statistiques servent uniquement à mesurer la fréquentation de l'application (exemption de consentement prévue par la CNIL pour la mesure d'audience). Voir la [politique de confidentialité de GoatCounter](https://www.goatcounter.com/help/privacy).
 
 Vous pouvez refuser à tout moment : décochez « Participer aux statistiques anonymes » dans Infos → Vos données. Rien n'est compté non plus si votre navigateur demande de ne pas être suivi (Global Privacy Control).
 
@@ -84,4 +84,4 @@ L'application est hébergée par GitHub Pages (GitHub, Inc.). Selon la documenta
 Pour toute question sur vos données : osteo.savasta@gmail.com.
 Vous pouvez aussi adresser une réclamation à la CNIL : [https://www.cnil.fr](https://www.cnil.fr).
 
-Dernière mise à jour : 4 décembre 2026
+Dernière mise à jour : 8 décembre 2026

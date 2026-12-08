@@ -141,11 +141,15 @@ const WEB = `https://github.com/${DEPOT}`;
 const BASE = new URL('../', location.href);
 const GOAT = 'https://osteo-savasta.goatcounter.com';
 
-// Actions comptées par l'appli (assets/js/statistiques.js)
+// Actions comptées par l'appli (assets/js/statistiques.js).
+// Depuis la v28.2, installations et ouvertures portent le type d'appareil ;
+// le nom sans suffixe correspond aux chiffres d'avant (appareil inconnu).
+const APPAREILS = [['telephone', 'téléphone'], ['tablette', 'tablette'], ['ordinateur', 'ordinateur']];
+const parAppareil = (base) => [base, ...APPAREILS.map(([c]) => `${base}-${c}`)];
 const COMPTEURS = [
-  { titre: 'Installations', chemins: ['installation'], principal: true },
-  { titre: 'Ouvertures (appli installée)', chemins: ['ouverture-appli-installee'], principal: true },
-  { titre: 'Ouvertures (navigateur)', chemins: ['ouverture-navigateur'] },
+  { titre: 'Installations', chemins: parAppareil('installation'), repartition: true, principal: true },
+  { titre: 'Ouvertures (appli installée)', chemins: parAppareil('ouverture-appli-installee'), repartition: true, principal: true },
+  { titre: 'Ouvertures (navigateur)', chemins: parAppareil('ouverture-navigateur'), repartition: true },
   { titre: 'Prendre rendez-vous', chemins: ['rendez-vous'], principal: true },
   { titre: 'Appels', chemins: ['contact-appel'] },
   { titre: 'SMS', chemins: ['contact-sms'] },
@@ -206,11 +210,18 @@ async function chargerCompteurs() {
   const echecs = resultats.filter((r) => r.status === 'rejected');
   zone.innerHTML = COMPTEURS.map((c, i) => {
     const r = resultats[i];
-    const valeur = r.status === 'fulfilled' ? r.value.reduce((a, b) => a + b, 0).toLocaleString('fr-FR') : '—';
+    const ok = r.status === 'fulfilled';
+    const valeur = ok ? r.value.reduce((a, b) => a + b, 0).toLocaleString('fr-FR') : '—';
+    let detail = '';
+    if (ok && c.repartition) {
+      const parts = APPAREILS.map(([, nom], j) => `${nom} ${r.value[j + 1]}`);
+      if (r.value[0]) parts.push(`inconnu ${r.value[0]}`); // chiffres d'avant la v28.2
+      detail = `<span class="detail">${esc(parts.join(' · '))}</span>`;
+    }
     return tuile({
-      titre: c.titre, classe: r.status === 'fulfilled' ? (c.principal ? 'principale' : 'neutre') : 'erreur',
+      titre: c.titre, classe: ok ? (c.principal ? 'principale' : 'neutre') : 'erreur',
       lien: `${GOAT}/?filter=${encodeURIComponent(c.chemins[0])}`,
-      html: `<span class="valeur">${valeur}</span>`,
+      html: `<span class="valeur">${valeur}</span>${detail}`,
     });
   }).join('');
   if (echecs.length === COMPTEURS.length) {
