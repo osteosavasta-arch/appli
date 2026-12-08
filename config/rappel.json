@@ -9,7 +9,7 @@
   },
   "evenement": {
     "titre": "Un bilan ostéo ? Dernière consultation il y a 6 mois",
-    "description": "Bonjour, cela fait 6 mois depuis votre dernière consultation au cabinet. Il est peut-être temps de refaire un bilan. Prendre rendez-vous : https://www.osteo-savasta.fr/prendre-rendez-vous. Téléphone : 07 85 85 52 26.",
+    "description": "Bonjour, cela fait 6 mois depuis votre dernière consultation au cabinet. Il est peut-être temps de refaire un bilan. Prendre rendez-vous : https://www.osteo-savasta.fr/prendre-rendez-vous?utm_source=appli&utm_medium=agenda&utm_campaign=rappel-bilan. Téléphone : 07 85 85 52 26.",
     "nomFichier": "rappel-bilan-osteo.ics"
   },
   "textes": {

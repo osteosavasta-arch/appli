@@ -7,6 +7,7 @@ import { blocInstallation } from '../installation.js';
 import { icone } from '../icones.js';
 import { ongletsInfos } from './parametres.js';
 import { lienItineraire } from './contacter.js';
+import { statistiquesRefusees } from '../statistiques.js';
 
 /* Infos pratiques (#infos, #infos/premiere-seance) : tout le pratique au même endroit,
    adresse et itinéraire, horaires, tarif, accès, communes, première séance, installation. */
@@ -64,7 +65,10 @@ export async function afficherInfos(parametre) {
 
     <div class="carte">
       <h2 class="carte-titre">Vos données</h2>
-      <p>Aucun compte, aucun cookie, aucune statistique : l'application ne recueille aucune donnée personnelle. Ce que vous enregistrez (rappel, carnet, derniers échanges) reste dans votre téléphone.</p>
+      <p>Aucun compte, aucun cookie, aucune publicité. Ce que vous enregistrez (rappel, carnet, derniers échanges, nom) reste dans votre téléphone.</p>
+      <p>Seules des statistiques anonymes sont comptées (ouvertures, installations, boutons de contact touchés), sans rien sur vous : <a href="#confidentialite">en savoir plus</a>.</p>
+      <label class="param-case"><input type="checkbox" data-statistiques-choix ${statistiquesRefusees() ? '' : 'checked'}>
+        <span>Participer aux statistiques anonymes</span></label>
       <p><a href="#journal">Journal technique</a> : les erreurs éventuelles de l'application, à transmettre au cabinet en cas de souci.</p>
     </div>`;
 }

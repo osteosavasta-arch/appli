@@ -24,6 +24,7 @@ import { chargerApparence } from './apparence.js';
 import { activerRappel } from './rappel.js';
 import { icone } from './icones.js';
 import './partage.js';
+import { compter } from './statistiques.js';
 
 /* ---------- Mode relecture ----------
    Sur votre ordinateur uniquement (adresse « localhost »), ajouter
@@ -119,6 +120,7 @@ const apresAffichage = {
 /* « #rendez-vous » (raccourci de l'icône de l'appli) : ouvre la page de rendez-vous du site. */
 async function afficherRendezVous() {
   const liens = await chargerJSON('config/liens.json');
+  compter('rendez-vous'); // raccourci de l'icône de l'appli
   setTimeout(() => { location.href = liens.rendezVous.url; }, 0);
   return `
     ${bandeau({ titre: liens.rendezVous.libelle })}
