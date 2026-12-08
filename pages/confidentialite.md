@@ -45,8 +45,9 @@ Pour fonctionner sans connexion, l'application garde sur votre téléphone une c
 Pour savoir si l'application est utile, le cabinet compte de façon anonyme, avec l'outil GoatCounter (sans cookie) :
 
 - les ouvertures de l'application (installée ou dans le navigateur), avec le type d'appareil : téléphone, tablette ou ordinateur ;
-- les installations : une seule fois par appareil, à la première ouverture depuis l'écran d'accueil, avec le type d'appareil (téléphone, tablette ou ordinateur). Pour ne pas compter deux fois, l'application garde dans votre téléphone (stockage local du navigateur) une simple marque « déjà comptée » ;
-- les boutons touchés : « Prendre rendez-vous », « Appeler », SMS, WhatsApp, e-mail, « Je suis en retard ».
+- les installations : une seule fois par appareil, à la première ouverture depuis l'écran d'accueil, avec le type d'appareil (téléphone, tablette ou ordinateur). Pour ne pas compter deux fois, l'application garde dans votre téléphone (stockage local du navigateur) une simple marque « déjà comptée ». Si vous touchez « Plus tard » sur l'encart d'installation de l'accueil, la date est gardée de la même façon pour ne plus l'afficher pendant 30 jours ;
+- les boutons touchés : « Prendre rendez-vous », « Appeler », SMS, WhatsApp, e-mail, « Je suis en retard », ainsi que les boutons d'aide à l'installation (« Installer l'application », « Ouvrir dans Chrome », « Copier le lien ») ;
+- les ouvertures depuis la fenêtre intégrée d'une autre application (Instagram, Facebook…), sans dire laquelle, pour savoir combien de personnes ont besoin de l'aide pour ouvrir l'appli dans leur navigateur.
 
 Seuls le nom de l'action et, pour les ouvertures et installations, le type d'appareil sont envoyés (par exemple « contact-sms » ou « installation-tablette »). Le type d'appareil est déduit dans votre téléphone : ni le modèle, ni la marque, ni aucun identifiant ne sont transmis. Ne sont jamais envoyés : le motif choisi, votre nom, vos notes, vos dates, vos menus, ni le contenu d'un message. L'application ne sait pas si un rendez-vous a été pris, si un appel a abouti ou si un message a été envoyé.
 
