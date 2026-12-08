@@ -1,0 +1,30 @@
+# Vérification automatique avant mise en ligne.
+# Se lance à chaque proposition de modification (pull request) et à chaque
+# envoi sur main. Une croix rouge = un problème à corriger (détail dans l'onglet Actions).
+name: Vérifier l'appli
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: JSON, fichiers hors ligne et VERSION de sw.js
+        env:
+          # Version de référence : la branche visée (pull request) ou l'état précédent de main (envoi)
+          REFERENCE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: python3 scripts/verifier_publication.py "$REFERENCE"
