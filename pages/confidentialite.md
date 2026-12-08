@@ -4,8 +4,17 @@
 
 - Aucun compte à créer, aucun cookie, aucune publicité.
 - L'application compte seulement, de façon anonyme, ses ouvertures, ses installations et les boutons de contact touchés (voir « Statistiques anonymes »). Aucune information sur vous n'est envoyée au cabinet ni à un serveur.
-- Les seules informations que vous pouvez saisir (date de votre dernière consultation, menus de la semaine, recettes favorites, notes sur vos échanges avec le cabinet, votre nom pour signer vos messages) restent dans votre téléphone.
+- Les seules informations que vous pouvez saisir (jour et heure de votre prochain rendez-vous, date de votre dernière consultation, menus de la semaine, recettes favorites, notes sur vos échanges avec le cabinet, votre nom pour signer vos messages) restent dans votre téléphone.
 - L'application n'a accès ni à vos appels, ni à vos SMS, ni à WhatsApp, ni à vos e-mails.
+
+## Mon prochain rendez-vous (facultatif)
+
+- Le cabinet n'a pas accès à vos rendez-vous Doctolib depuis l'application : c'est vous qui notez, si vous le souhaitez, le jour et l'heure de votre prochain rendez-vous.
+- Après avoir touché « Prendre rendez-vous », l'application note seulement l'heure à laquelle vous l'avez touché (stockage local du navigateur), pour vous demander à votre retour, une seule fois et pendant 3 heures au plus, si vous avez pris rendez-vous. Elle ne sait pas si un rendez-vous a été pris.
+- Le jour et l'heure que vous notez sont gardés uniquement dans votre téléphone (stockage local du navigateur). Rien n'est transmis au cabinet, à Doctolib ni à un serveur.
+- Tant qu'un rendez-vous est noté, l'onglet « Mon RDV » apparaît dans le menu, et l'application affiche « C'est demain » la veille, quand vous l'ouvrez. Aucune notification n'est envoyée par l'application.
+- « Ajouter à mon agenda » crée dans votre téléphone un fichier agenda (.ics) avec une alerte la veille. Une fois ajouté à votre agenda, ce rendez-vous dépend de votre application d'agenda (et, le cas échéant, de son service de synchronisation, comme iCloud ou Google Agenda). Si vous déplacez votre rendez-vous, pensez à modifier aussi l'événement dans votre agenda.
+- Le rendez-vous est effacé automatiquement une fois passé. Vous pouvez aussi l'effacer à tout moment avec le bouton « Effacer », ou en effaçant les données du site dans votre navigateur.
 
 ## Date de votre dernière consultation (facultatif)
 
@@ -47,9 +56,10 @@ Pour savoir si l'application est utile, le cabinet compte de façon anonyme, ave
 - les ouvertures de l'application (installée ou dans le navigateur), avec le type d'appareil : téléphone, tablette ou ordinateur ;
 - les installations : une seule fois par appareil, à la première ouverture depuis l'écran d'accueil, avec le type d'appareil (téléphone, tablette ou ordinateur). Pour ne pas compter deux fois, l'application garde dans votre téléphone (stockage local du navigateur) une simple marque « déjà comptée ». Si vous touchez « Plus tard » sur l'encart d'installation de l'accueil, la date est gardée de la même façon pour ne plus l'afficher pendant 30 jours ;
 - les boutons touchés : « Prendre rendez-vous », « Appeler », SMS, WhatsApp, e-mail, « Je suis en retard », ainsi que les boutons d'aide à l'installation (« Installer l'application », « Ouvrir dans Chrome », « Copier le lien ») ;
+- le fait de noter un rendez-vous dans l'application ou de l'ajouter à son agenda (« rdv-enregistre », « rdv-agenda »), sans la date ni l'heure ;
 - les ouvertures depuis la fenêtre intégrée d'une autre application (Instagram, Facebook…), sans dire laquelle, pour savoir combien de personnes ont besoin de l'aide pour ouvrir l'appli dans leur navigateur.
 
-Seuls le nom de l'action et, pour les ouvertures et installations, le type d'appareil sont envoyés (par exemple « contact-sms » ou « installation-tablette »). Le type d'appareil est déduit dans votre téléphone : ni le modèle, ni la marque, ni aucun identifiant ne sont transmis. Ne sont jamais envoyés : le motif choisi, votre nom, vos notes, vos dates, vos menus, ni le contenu d'un message. L'application ne sait pas si un rendez-vous a été pris, si un appel a abouti ou si un message a été envoyé.
+Seuls le nom de l'action et, pour les ouvertures et installations, le type d'appareil sont envoyés (par exemple « contact-sms » ou « installation-tablette »). Le type d'appareil est déduit dans votre téléphone : ni le modèle, ni la marque, ni aucun identifiant ne sont transmis. Ne sont jamais envoyés : le motif choisi, votre nom, vos notes, vos dates (dont celle de votre rendez-vous), vos menus, ni le contenu d'un message. L'application ne sait pas si un rendez-vous a été pris, si un appel a abouti ou si un message a été envoyé.
 
 GoatCounter reçoit, comme tout site consulté, l'adresse IP et le type de navigateur. Il ne les enregistre pas : il les garde seulement en mémoire 8 heures, associés à un code au hasard, pour ne pas compter deux fois la même visite. Les chiffres sont uniquement des totaux (par exemple « 12 installations sur téléphone ce mois-ci »), sans rien qui permette de vous identifier. Ces statistiques servent uniquement à mesurer la fréquentation de l'application (exemption de consentement prévue par la CNIL pour la mesure d'audience). Voir la [politique de confidentialité de GoatCounter](https://www.goatcounter.com/help/privacy).
 

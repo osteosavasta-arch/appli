@@ -1,0 +1,47 @@
+{
+  "_aide": "« Mon rendez-vous » : le patient note le jour et l'heure du rendez-vous pris sur Doctolib ; tout reste dans son téléphone. La fonction ne s'affiche que si \"statut\" vaut \"validee\" (sans accent). dureeMinutes = durée de l'événement ajouté à l'agenda. alertes = moments où l'agenda prévient, comptés avant le rendez-vous (-P1D = la veille à la même heure, -PT2H = 2 heures avant). heuresQuestionRetour = pendant combien d'heures, après avoir touché « Prendre rendez-vous », l'appli demande « Vous avez pris rendez-vous ? ». Dans les textes, {date} est remplacé par la date et l'heure du rendez-vous. Modifiez seulement le texte entre guillemets ou les nombres.",
+  "statut": "validee",
+  "dureeMinutes": 60,
+  "alertes": ["-P1D"],
+  "heuresQuestionRetour": 3,
+  "evenement": {
+    "titre": "Rendez-vous ostéopathe (Cabinet Savasta)",
+    "description": "Rendez-vous au cabinet d'ostéopathie, Pôle Santé de Chirens. En cas d'empêchement, merci de prévenir le cabinet au 07 85 85 52 26 ou de déplacer le rendez-vous sur Doctolib.",
+    "rappel": "Demain : rendez-vous chez l'ostéopathe",
+    "nomFichier": "rendez-vous-osteo.ics"
+  },
+  "menu": {
+    "ongletMonRdv": "Mon RDV",
+    "ongletNouveauRdv": "Nouveau RDV"
+  },
+  "question": {
+    "texte": "Vous avez pris rendez-vous ? Notez-le dans l'appli pour le retrouver et recevoir un rappel la veille.",
+    "boutonOui": "Noter mon rendez-vous",
+    "boutonNon": "Non merci"
+  },
+  "accueil": {
+    "boutonNouveauRdv": "Prendre un nouveau rendez-vous",
+    "lienNoter": "Déjà pris rendez-vous ? Notez-le ici",
+    "lienVoir": "Voir"
+  },
+  "textes": {
+    "titreEcran": "Mon rendez-vous",
+    "aide": "Indiquez le jour et l'heure de votre rendez-vous (ceux de votre confirmation Doctolib). Ils restent uniquement dans ce téléphone.",
+    "libelleDate": "Jour",
+    "libelleHeure": "Heure",
+    "boutonEnregistrer": "Enregistrer",
+    "lienAnnuler": "Annuler",
+    "prochainRdv": "Prochain rendez-vous : {date}",
+    "demain": "C'est demain : {date}",
+    "aujourdhui": "C'est aujourd'hui : {date}",
+    "boutonAgenda": "Ajouter à mon agenda (rappel la veille)",
+    "aideAgenda": "Le fichier s'ouvre avec l'agenda de votre téléphone : il vous préviendra la veille, même si l'application est fermée.",
+    "boutonModifier": "Modifier",
+    "boutonEffacer": "Effacer",
+    "boutonNouveauRdv": "Prendre un nouveau rendez-vous",
+    "aideNouveauRdv": "Pour déplacer ou annuler ce rendez-vous, passez par Doctolib ou appelez le cabinet, puis modifiez-le ici.",
+    "erreurIncomplet": "Indiquez le jour et l'heure du rendez-vous.",
+    "erreurPasse": "Cette date est déjà passée : vérifiez le jour et l'heure.",
+    "erreurLointain": "Cette date est à plus d'un an : vérifiez l'année."
+  }
+}

@@ -50,10 +50,10 @@ const deuxChiffres = (n) => String(n).padStart(2, '0');
 const dateIcs = (d) => `${d.annee}${deuxChiffres(d.mois)}${deuxChiffres(d.jour)}`;
 
 // Caractères spéciaux à protéger dans un fichier agenda
-const texteIcs = (t) => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+export const texteIcs = (t) => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
 // Les lignes d'un .ics ne doivent pas dépasser 75 octets : on les replie
-function replier(ligne) {
+export function replier(ligne) {
   const octets = new TextEncoder();
   const morceaux = [];
   let courant = '';
@@ -102,7 +102,7 @@ export function creerIcs(bilan, reglages, maintenant = new Date()) {
   return lignes.map(replier).join('\r\n') + '\r\n';
 }
 
-function telechargerIcs(contenu, nomFichier) {
+export function telechargerIcs(contenu, nomFichier) {
   const fichier = new Blob([contenu], { type: 'text/calendar;charset=utf-8' });
   const adresse = URL.createObjectURL(fichier);
   const lien = document.createElement('a');

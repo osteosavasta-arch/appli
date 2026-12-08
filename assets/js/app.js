@@ -15,6 +15,7 @@ import { afficherMenu, activerMenu } from './vues/menu.js';
 import { afficherCarnet, activerCarnet } from './vues/carnet.js';
 import { afficherParametres, activerParametres } from './vues/parametres.js';
 import { afficherContacter, activerContacter } from './vues/contacter.js';
+import { afficherMonRdv, activerMonRdv, initialiserRendezVous, noterDepartPriseRdv } from './rendez-vous.js';
 
 /** Accueil : rappel de consultation et écran « Contacter le cabinet » intégré. */
 async function activerAccueil(zone) {
@@ -100,6 +101,7 @@ const ecrans = {
   'carnet': afficherCarnet,
   'contacter': afficherContacter,
   'rendez-vous': afficherRendezVous,
+  'mon-rdv': afficherMonRdv,
   'infos': afficherInfos,
   'confidentialite': () => afficherPageTexte('pages/confidentialite.md'),
   'mentions-legales': () => afficherPageTexte('pages/mentions-legales.md'),
@@ -113,6 +115,7 @@ const apresAffichage = {
   'menu': activerMenu,
   'carnet': activerCarnet,
   'contacter': activerContacter,
+  'mon-rdv': activerMonRdv,
   'journal': activerJournal,
   'parametres': activerParametres,
 };
@@ -121,6 +124,7 @@ const apresAffichage = {
 async function afficherRendezVous() {
   const liens = await chargerJSON('config/liens.json');
   compter('rendez-vous'); // raccourci de l'icône de l'appli
+  noterDepartPriseRdv(); // pour demander « Vous avez pris rendez-vous ? » au retour
   setTimeout(() => { location.href = liens.rendezVous.url; }, 0);
   return `
     ${bandeau({ titre: liens.rendezVous.libelle })}
@@ -200,6 +204,7 @@ window.addEventListener('hashchange', () => {
 chargerApparence();
 preparerMenu();
 afficherEcran();
+initialiserRendezVous();
 
 /* ---------- Mode hors ligne et mises à jour ----------
    Quand une nouvelle version est publiée (VERSION de sw.js), le service worker la récupère
