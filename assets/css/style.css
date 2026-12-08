@@ -161,6 +161,10 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
   object-fit: cover;
   object-position: 86% 28%;
 }
+/* Téléphone tenu à l'horizontale : la photo ne prend pas tout l'écran */
+@media (orientation: landscape) and (max-height: 500px) {
+  .ouverture-photo { aspect-ratio: auto; height: 45vh; }
+}
 .bandeau {
   display: flex;
   flex-direction: column;

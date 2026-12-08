@@ -1,12 +1,12 @@
 {
   "name": "Ostéo Savasta – David Savasta, ostéopathe à Chirens",
   "short_name": "Ostéo Savasta",
-  "description": "Rendez-vous, appel du cabinet et calendrier de saison.",
+  "description": "Rendez-vous, contact du cabinet, étirements et conseils de diététique.",
   "lang": "fr",
   "start_url": "./#accueil",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#41546e",
   "shortcuts": [
