@@ -3,9 +3,16 @@
 Application mobile installable (PWA) pour les patients du cabinet de Chirens.
 Pas de store, pas de serveur, pas de compte, aucune donnée patient.
 
-**Déjà en place** : accueil, boutons « Prendre rendez-vous » et « Contacter le cabinet » (appel, WhatsApp Business, e-mail), rappel facultatif de bilan (fichier agenda), étirements (liste fixe de vidéos, vide pour l'instant), page Diététique (vide pour l'instant).
-Phases suivantes : fruits et légumes et compléments alimentaires (dans Diététique), Ressources.
-Le calendrier de saison est désactivé pour le moment ; ses fichiers sont conservés (`data/calendrier.json`).
+**Déjà en place** :
+- **Accueil** : « Prendre rendez-vous », « Je suis en retard », rappel facultatif de bilan (fichier agenda).
+- **Contacter le cabinet** : appel, SMS, WhatsApp Business, e-mail, messages pré-écrits, « Mon nom dans les messages » (facultatif, gardé sur le téléphone).
+- **Conseils pratiques** : trois tuiles
+  - *Étirements* : liste fixe de vidéos YouTube ;
+  - *Diététique* : aliments de saison (fruits et légumes du mois, viandes, poissons, œufs), compléments alimentaires, menus de la semaine et liste de courses ;
+  - *Mon carnet* : listes de courses des semaines enregistrées et recettes favorites, gardées sur le téléphone.
+- **Infos** : adresse, itinéraire, première séance, installation de l'appli, paramètres d'apparence, journal technique.
+
+Le calendrier de saison est désactivé pour le moment ; ses fichiers sont conservés (`assets/js/vues/calendrier.js`, `data/calendrier.json`).
 
 ---
 
@@ -45,13 +52,16 @@ Tous les contenus sont dans des fichiers `.json` ou `.md`, modifiables directeme
 
 | Pour changer… | Fichier |
 |---|---|
-| Lien de prise de rendez-vous, téléphone, WhatsApp, e-mail, textes du panneau « Contacter le cabinet » | `config/liens.json` |
+| Lien de prise de rendez-vous, téléphone, WhatsApp, e-mail | `config/liens.json` |
+| Textes et messages pré-écrits de l'écran « Contacter le cabinet », heures d'ouverture affichées | `config/contact.json` |
 | Nom, ville, adresse, horaires, tarif, texte de présentation | `config/cabinet.json` |
+| Couleurs, polices, tailles (réglables depuis Infos → Paramètres) | `config/apparence.json` |
 | Délai du rappel (6 mois), heure des alertes, textes du rappel | `config/rappel.json` |
 | Thèmes et conseils de chaque mois (calendrier désactivé pour le moment) | `data/calendrier.json` |
 | Vidéos d'étirements | `data/etirements.json` |
 | Fruits et légumes de saison (mois, valeurs nutritionnelles, recettes) | `data/fruits-legumes.json` |
 | Compléments alimentaires | `data/complements.json` |
+| Menus de la semaine, recettes, liste de courses | `data/menu-semaine.json` |
 | Confidentialité, mentions légales | `pages/confidentialite.md`, `pages/mentions-legales.md` |
 
 Méthode :
@@ -67,13 +77,6 @@ Méthode :
 Chaque contenu porte un statut :
 - `"statut": "a-relire"` → **invisible** dans l'appli ;
 - `"statut": "validee"` → **visible** par tous.
-
-**Le plus simple : la page de relecture** (sur votre ordinateur)
-1. Dans le dossier de l'appli, ouvrez `relecture\relecture.html` avec **Microsoft Edge** ou **Google Chrome** (clic droit → *Ouvrir avec*).
-2. Cliquez sur **Ouvrir le dossier de l'appli**, choisissez le dossier `ostéo appli` et acceptez l'autorisation de modification.
-3. Lisez les fiches (onglets Fruits et légumes, Compléments, Étirements, Présentation), cochez **Valider** sur celles qui sont prêtes. Décocher remet une fiche « à relire ».
-4. Cliquez sur **Enregistrer**. Les fichiers de l'appli sont mis à jour.
-5. Si l'appli est déjà en ligne : déposez ensuite sur GitHub les fichiers modifiés (`data/…json`, `config/cabinet.json`).
 
 **À la main** (sur GitHub ou dans le Bloc-notes) : remplacez `a-relire` par `validee` (sans accent), puis enregistrez (*Commit changes* sur GitHub). Pour retirer un contenu, remettez `a-relire`.
 
@@ -108,8 +111,7 @@ La liste est **fixe** : rien ne change tout seul.
 - Calcul en mois du calendrier : 31 août + 6 mois = fin février ; 29 février + 6 mois = 29 août. Si le jour n'est pas indiqué, on prend le **dernier jour du mois** (le message n'arrive jamais trop tôt).
 - Si la date est gardée sur le téléphone, le calcul est refait à chaque ouverture de l'appli : le message apparaît tout seul le jour venu. Aucune notification.
 - Si vous changez le délai (`moisDelai`), pensez à changer aussi le « 6 mois » écrit dans les textes.
-- Tests du calcul : lancez le serveur local (`python -m http.server 8080`), puis ouvrez `http://localhost:8080/tests/calcul-rappel.html`. Tout doit être vert.
-- Le bouton **Contacter le cabinet** (accueil et menu du bas) ouvre un panneau avec trois choix : appel, WhatsApp Business, e-mail. Pour ajouter des horaires de réponse, remplissez `horairesReponse` dans `config/liens.json`.
+- L'écran **Contacter le cabinet** (menu du bas) propose appel, SMS, WhatsApp Business et e-mail. Ses textes et messages pré-écrits sont dans `config/contact.json`.
 
 ## 7. Installer l'appli sur un téléphone
 
@@ -122,12 +124,17 @@ Ces explications sont aussi dans l'appli, rubrique *Infos*.
 
 - **J'ai modifié un fichier et l'appli ne marche plus** : il manque probablement une virgule ou un guillemet. Ouvrez le fichier → bouton *History* → choisissez la version précédente pour la comparer, et corrigez. Vous pouvez aussi coller le contenu du fichier sur [jsonlint.com](https://jsonlint.com) pour trouver l'erreur.
 - **Le téléphone affiche une ancienne version** : fermez complètement l'appli et rouvrez-la (deux fois si besoin). Les textes (`.json`, `.md`) se mettent à jour tout seuls dès qu'il y a du réseau.
-- **J'ai modifié le code (fichiers `.html`, `.css`, `.js`)** : dans `sw.js`, augmentez le numéro de `VERSION` (`'v1'` → `'v2'`), sinon les téléphones garderont l'ancienne version.
+- **J'ai modifié le code (fichiers `.html`, `.css`, `.js`)** : dans `sw.js`, augmentez le numéro de `VERSION` (`'v27.8'` → `'v27.9'`), sinon les téléphones garderont l'ancienne version. Si vous ajoutez un fichier de code ou une image, ajoutez-le aussi à la liste `FICHIERS_DE_BASE` de `sw.js` ; un nom de fichier qui n'existe pas dans cette liste empêche le mode hors ligne de s'installer.
+- **Diététique ne s'ouvre pas hors connexion** : normal tant qu'elle n'a jamais été ouverte avec du réseau sur ce téléphone (le fichier des aliments, 400 Ko, n'est téléchargé qu'à la première ouverture).
 - **Une croix rouge ✘ apparaît à côté d'une modification sur GitHub** : la vérification automatique a trouvé un problème (JSON invalide, fichier listé dans `sw.js` introuvable, ou `VERSION` oubliée). Cliquez sur la croix → *Details* : le message dit quel fichier corriger. Vous pouvez lancer la même vérification sur ordinateur avec `python3 scripts/verifier_publication.py origin/main`.
 
 ## 9. Relire les contenus avant validation (facultatif, sur ordinateur)
 
-Le « mode relecture » montre les contenus `a-relire` surlignés en jaune. Il ne fonctionne **que sur votre ordinateur**, jamais sur le site public. Je pourrai vous l'installer en direct si vous le souhaitez ; sinon, relisez simplement les fichiers sur GitHub.
+Le « mode relecture » montre les contenus `a-relire` surlignés en jaune. Il ne fonctionne **que sur votre ordinateur**, jamais sur le site public :
+1. Dans le dossier de l'appli, ouvrez un terminal et tapez `python -m http.server 8080`.
+2. Ouvrez `http://localhost:8080/?relecture` dans le navigateur.
+
+Sinon, relisez simplement les fichiers sur GitHub.
 
 ---
 
@@ -141,13 +148,14 @@ sw.js                   mode hors ligne
 404.html                renvoie vers l'accueil si une adresse est inconnue
 assets/css/style.css    couleurs et mise en page (couleurs en haut du fichier)
 assets/js/              code de l'appli (commenté en français)
-assets/icones/          icônes et logo du bandeau, créés à partir de l'image du dos (originaux dans source/)
+assets/icones/          icônes et logo du bandeau, créés à partir de l'image du dos
+assets/images/          photo de la salle de soins, image d'aperçu des liens partagés
+assets/polices/         polices Lora et Lato, hébergées dans l'appli
+assets/contact/         fiche contact du cabinet (.vcf)
 config/                 réglages : liens, présentation, rappel, liste blanche YouTube
-data/                   contenus : étirements, calendrier (désactivé), puis fruits et légumes, etc.
+data/                   contenus : étirements, fruits et légumes, compléments, menus, calendrier (désactivé)
 pages/                  confidentialité, mentions légales
 scripts/                programmes YouTube à lancer à la main (jamais automatiques)
-tests/                  tests automatiques du calcul du rappel (à ouvrir avec le serveur local)
-SUIVI.md                journal des modifications et points à relire
 veille/                 rapports produits par ces programmes
 .env.exemple            modèle pour la clé YouTube (le vrai .env ne va jamais sur GitHub)
 ```
