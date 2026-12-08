@@ -9,7 +9,7 @@
    rechargés depuis Internet quand il y a du réseau.
    ========================================================= */
 
-const VERSION = 'v28.0';
+const VERSION = 'v28.2';
 const CACHE = `osteo-savasta-${VERSION}`;
 
 // Fichiers enregistrés dès l'installation.
@@ -85,6 +85,10 @@ self.addEventListener('fetch', (evenement) => {
 
   // On ne s'occupe que des fichiers de l'application elle-même
   if (requete.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  // Tableau de bord du cabinet (admin/) et sw.js lui-même : toujours lus sur Internet,
+  // jamais gardés en copie, pour afficher l'état réel de la version en ligne
+  if (url.pathname.includes('/admin/') || url.pathname.endsWith('/sw.js')) return;
 
   // Contenus (JSON, Markdown) : réseau d'abord, copie locale si hors ligne
   if (url.pathname.endsWith('.json') || url.pathname.endsWith('.md')) {
