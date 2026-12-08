@@ -1,7 +1,7 @@
 /* Écran d'accueil (direction « La salle de soins »), court comme une fiche de cabinet :
    photo de la salle, identité, encart « ouvert / fermé », « Prendre rendez-vous »
    (seul bouton plein), « Je suis en retard » (ouvre le choix des minutes dans Contacter),
-   rappel de consultation, puis le cabinet (présentation, avis, partage).
+   « Mon prochain rendez-vous » (noté par le patient), rappel de consultation, puis le cabinet (présentation, avis, partage).
    Le reste a un seul endroit : contacts dans « Contacter », étirements et diététique dans « Conseils pratiques »,
    adresse, tarif, première séance et installation dans « Infos ».
    Exception : un encart « Installer » masquable, tant que l'appli n'est pas installée. */
@@ -11,21 +11,26 @@ import { blocRappel } from '../rappel.js';
 import { icone } from '../icones.js';
 import { blocStatutAccueil } from './contacter.js';
 import { encartInstallationAccueil } from '../installation.js';
+import { ligneAccueilRdv, libelleBoutonRdv } from '../rendez-vous.js';
 
 export async function afficherAccueil() {
-  const [cabinet, liens, contact, rappel, statut] = await Promise.all([
+  const [cabinet, liens, contact, rappel, statut, ligneRdv] = await Promise.all([
     chargerJSON('config/cabinet.json'),
     chargerJSON('config/liens.json'),
     chargerJSON('config/contact.json'),
     blocRappel(),
     blocStatutAccueil(),
+    ligneAccueilRdv().catch(() => ''),
   ]);
+  // Rendez-vous déjà noté : le bouton devient « Prendre un nouveau rendez-vous »
+  const libelleRdv = await libelleBoutonRdv(liens.rendezVous.libelle).catch(() => liens.rendezVous.libelle);
 
   // Prendre rendez-vous (bouton plein) et Je suis en retard (bouton bordé)
   const actions = `
     <div class="accueil-actions">
-      <a class="bouton bouton-secondaire" href="${echapper(liens.rendezVous.url)}" target="_blank" rel="noopener">${icone('agenda', 'icone-petite')}${echapper(liens.rendezVous.libelle)}</a>
+      <a class="bouton bouton-secondaire" href="${echapper(liens.rendezVous.url)}" target="_blank" rel="noopener">${icone('agenda', 'icone-petite')}${echapper(libelleRdv)}</a>
       <p class="accueil-mention">${echapper(contact.horaires.mentionRendezVous)}</p>
+      ${ligneRdv}
       ${estVisible(contact.retard) ? `<a class="bouton bouton-contour" href="#contacter/retard">${icone('horloge', 'icone-petite')}${echapper(contact.retard.bouton)}</a>` : ''}
     </div>`;
 

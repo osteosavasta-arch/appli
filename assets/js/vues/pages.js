@@ -65,7 +65,7 @@ export async function afficherInfos(parametre) {
 
     <div class="carte">
       <h2 class="carte-titre">Vos données</h2>
-      <p>Aucun compte, aucun cookie, aucune publicité. Ce que vous enregistrez (rappel, carnet, derniers échanges, nom) reste dans votre téléphone.</p>
+      <p>Aucun compte, aucun cookie, aucune publicité. Ce que vous enregistrez (rendez-vous, rappel, carnet, derniers échanges, nom) reste dans votre téléphone.</p>
       <p>Seules des statistiques anonymes sont comptées (ouvertures, installations, boutons de contact touchés), sans rien sur vous : <a href="#confidentialite">en savoir plus</a>.</p>
       <label class="param-case"><input type="checkbox" data-statistiques-choix ${statistiquesRefusees() ? '' : 'checked'}>
         <span>Participer aux statistiques anonymes</span></label>

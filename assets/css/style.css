@@ -509,6 +509,47 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .rappel-rdv { margin: 0 0 10px; }
 .rappel-actions { display: flex; flex-wrap: wrap; column-gap: 16px; }
 
+/* ---------- « Mon rendez-vous » (noté par le patient) ---------- */
+.rdv-champs {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.rdv-champs label { font-size: 0.9rem; font-weight: 700; }
+.rdv-champs input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--couleur-bordure-champ);
+  border-radius: var(--rayon-bouton);
+  background: #fff;
+  color: var(--couleur-texte);
+  font: inherit;
+}
+.rdv-proche strong { color: var(--couleur-torii-texte); }
+.rdv .rappel-rdv { width: 100%; }
+.rdv-nouveau { margin: 16px 0; }
+.rdv-nouveau .bouton { width: 100%; }
+.rdv-nouveau .rappel-aide { margin-top: 8px; }
+.rdv-accueil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: var(--rayon-bouton);
+  background: var(--couleur-bois-clair);
+  color: var(--couleur-texte);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.rdv-accueil span:nth-child(2) { flex: 1; }
+.bandeau-rdv .bouton { text-decoration: none; display: inline-flex; align-items: center; }
+
 /* ---------- Panneau du bas (Contacter, Partager) ---------- */
 .panneau {
   width: 100%;
