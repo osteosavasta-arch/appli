@@ -311,66 +311,6 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
   cursor: pointer;
 }
 
-/* ---------- Calendrier (écran désactivé pour le moment) ---------- */
-.navigation-mois {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.navigation-mois h1 { margin: 0; text-align: center; flex: 1; }
-.fleche {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  flex: none;
-  border-radius: 50%;
-  border: 2px solid var(--couleur-principale);
-  background: var(--couleur-carte);
-  color: var(--couleur-principale);
-  font-size: 1.8rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-.saison {
-  display: inline-block;
-  padding: 2px 12px;
-  border-radius: 999px;
-  background: var(--couleur-pastille);
-  color: var(--couleur-principale);
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-.conseils { padding-left: 1.2em; margin: 0; }
-.conseils li { margin-bottom: 8px; }
-.liste-mois {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.liste-mois a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  border-radius: var(--rayon-bouton);
-  border: 1px solid var(--couleur-bordure);
-  background: var(--couleur-carte);
-  color: var(--couleur-texte);
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-.liste-mois a[aria-current="true"] {
-  background: var(--couleur-principale);
-  color: #fff;
-  border-color: var(--couleur-principale);
-}
-
 /* ---------- Mode relecture (uniquement sur votre ordinateur) ---------- */
 .bandeau-relecture {
   background: var(--couleur-relecture);

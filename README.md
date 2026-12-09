@@ -12,8 +12,6 @@ Pas de store, pas de serveur, pas de compte, aucune donnée patient.
   - *Mon carnet* : listes de courses des semaines enregistrées et recettes favorites, gardées sur le téléphone.
 - **Infos** : adresse, itinéraire, première séance, installation de l'appli, paramètres d'apparence, journal technique.
 
-Le calendrier de saison est désactivé pour le moment ; ses fichiers sont conservés (`assets/js/vues/calendrier.js`, `data/calendrier.json`).
-
 ---
 
 ## ⚠️ À savoir avant tout : le dépôt est public
@@ -57,7 +55,6 @@ Tous les contenus sont dans des fichiers `.json` ou `.md`, modifiables directeme
 | Nom, ville, adresse, horaires, tarif, texte de présentation | `config/cabinet.json` |
 | Couleurs, polices, tailles (réglables depuis Infos → Paramètres) | `config/apparence.json` |
 | Délai du rappel (6 mois), heure des alertes, textes du rappel | `config/rappel.json` |
-| Thèmes et conseils de chaque mois (calendrier désactivé pour le moment) | `data/calendrier.json` |
 | Vidéos d'étirements | `data/etirements.json` |
 | Fruits et légumes de saison (mois, valeurs nutritionnelles, recettes) | `data/fruits-legumes.json` |
 | Compléments alimentaires | `data/complements.json` |
@@ -164,7 +161,7 @@ assets/images/          photo de la salle de soins, image d'aperçu des liens pa
 assets/polices/         polices Lora et Lato, hébergées dans l'appli
 assets/contact/         fiche contact du cabinet (.vcf)
 config/                 réglages : liens, présentation, rappel, liste blanche YouTube
-data/                   contenus : étirements, fruits et légumes, compléments, menus, calendrier (désactivé)
+data/                   contenus : étirements, fruits et légumes, compléments, menus
 pages/                  confidentialité, mentions légales
 scripts/                programmes YouTube à lancer à la main (jamais automatiques)
 veille/                 rapports produits par ces programmes
