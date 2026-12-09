@@ -7319,7 +7319,7 @@
         }
       },
       "pointsForts": [],
-      "impact": "Fruit de début d'été, à déguster nature ou cuit.",
+      "impact": "Fruit de début d'été, à croquer nature en collation ou à cuire en clafoutis.",
       "recettes": [
         {
           "titre": "Clafoutis aux cerises",
@@ -7366,7 +7366,7 @@
           ]
         }
       ],
-      "statut": "a-relire",
+      "statut": "validee",
       "toutLAnnee": false
     },
     {
@@ -10263,7 +10263,7 @@
         }
       },
       "pointsForts": [],
-      "impact": "Fruit d'été à noyau et à peau lisse, proche de la pêche.",
+      "impact": "Fruit d'été à peau lisse qui se croque sans l'éplucher : pratique à emporter en collation.",
       "recettes": [
         {
           "titre": "Nectarines rôties",
@@ -10309,7 +10309,7 @@
           ]
         }
       ],
-      "statut": "a-relire",
+      "statut": "validee",
       "toutLAnnee": false
     },
     {
@@ -10459,7 +10459,8 @@
         "Source de fer (21 % des valeurs de référence pour 100 g)",
         "Riche en manganèse (165 % des valeurs de référence pour 100 g)",
         "Riche en cuivre (170 % des valeurs de référence pour 100 g)",
-        "Riche en fibres"
+        "Riche en fibres",
+        "Riche en acides gras mono-insaturés (oméga 9)"
       ],
       "impact": "Fruit à coque d'automne, à consommer en petite quantité, nature ou dans les plats.",
       "recettes": [
@@ -10505,7 +10506,7 @@
           ]
         }
       ],
-      "statut": "a-relire",
+      "statut": "validee",
       "toutLAnnee": false
     },
     {
@@ -11195,7 +11196,10 @@
           "unite": "mg"
         }
       },
-      "pointsForts": [],
+      "pointsForts": [
+        "Faible valeur énergétique (35 kcal pour 100 g)",
+        "Très riche en eau (91 g pour 100 g)"
+      ],
       "impact": "Fruit d'été très riche en eau, rafraîchissant.",
       "recettes": [
         {
@@ -11240,7 +11244,7 @@
           ]
         }
       ],
-      "statut": "a-relire",
+      "statut": "validee",
       "toutLAnnee": false
     },
     {
@@ -11375,7 +11379,9 @@
           "unite": "mg"
         }
       },
-      "pointsForts": [],
+      "pointsForts": [
+        "Faible valeur énergétique (38 kcal pour 100 g)"
+      ],
       "impact": "Fruit d'été à noyau, juteux et parfumé.",
       "recettes": [
         {
@@ -11422,7 +11428,7 @@
           ]
         }
       ],
-      "statut": "a-relire",
+      "statut": "validee",
       "toutLAnnee": false
     },
     {
@@ -11929,7 +11935,7 @@
         }
       },
       "pointsForts": [],
-      "impact": "Fruit d'été à noyau, frais ou cuit en dessert.",
+      "impact": "Fruit d'été à noyau, frais ou cuit ; en compote, il se garde facilement au congélateur pour l'hiver.",
       "recettes": [
         {
           "titre": "Prunes rôties",
@@ -11973,7 +11979,7 @@
           ]
         }
       ],
-      "statut": "a-relire",
+      "statut": "validee",
       "toutLAnnee": false
     },
     {
@@ -12288,7 +12294,7 @@
         }
       },
       "pointsForts": [],
-      "impact": "Petite prune verte de septembre, sucrée et juteuse.",
+      "impact": "Petite prune verte de fin d'été, sucrée et juteuse, à croquer nature ou en clafoutis.",
       "recettes": [
         {
           "titre": "Reines-claudes nature",
@@ -12331,7 +12337,7 @@
           ]
         }
       ],
-      "statut": "a-relire",
+      "statut": "validee",
       "toutLAnnee": false
     },
     {
