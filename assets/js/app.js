@@ -88,9 +88,6 @@ export async function chargerJSON(chemin) {
 /* ---------- Liste des écrans ---------- */
 const ecrans = {
   'accueil': afficherAccueil,
-  // Calendrier saisonnier désactivé pour le moment (fichiers conservés :
-  // assets/js/vues/calendrier.js et data/calendrier.json). Pour le remettre,
-  // réimporter afficherCalendrier et ajouter : 'calendrier': afficherCalendrier,
   'conseils': afficherConseils,
   'etirements': afficherEtirements,
   'dietetique': afficherDietetique,
