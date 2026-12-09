@@ -249,6 +249,8 @@ async function contenusNonValides() {
   function parcourir(n, fichier) {
     if (Array.isArray(n)) return n.forEach((x) => parcourir(x, fichier));
     if (!n || typeof n !== 'object') return;
+    // Les lignes « modèle à recopier » (clé _exemple) ne sont jamais affichées : on les ignore.
+    if ('_exemple' in n) return;
     if ('statut' in n && n.statut !== 'validee') {
       trouves.push({ fichier, nom: n.titre || n.nom || n.libelle || n.id || '(sans titre)', statut: n.statut });
     }
