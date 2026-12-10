@@ -49,6 +49,8 @@
 
 Pour fonctionner sans connexion, l'application garde sur votre téléphone une copie de ses propres pages (textes, images). Cette copie ne contient aucune information sur vous. Elle disparaît quand vous désinstallez l'application ou effacez les données du site.
 
+Si vous cochez « Ne plus afficher ce message » dans le guide « Découvrir l'appli », ce choix est gardé de la même façon (stockage local du navigateur, sans cookie) pour ne plus vous le présenter. Rien n'est transmis. Vous pouvez revoir le guide à tout moment depuis l'onglet Infos.
+
 ## Statistiques anonymes
 
 Pour savoir si l'application est utile, le cabinet compte de façon anonyme, avec l'outil GoatCounter (sans cookie) :

@@ -26,6 +26,7 @@ import { activerRappel } from './rappel.js';
 import { icone } from './icones.js';
 import './partage.js';
 import { compter } from './statistiques.js';
+import { proposerTutoriel } from './tutoriel.js';
 
 /* ---------- Mode relecture ----------
    Sur votre ordinateur uniquement (adresse « localhost »), ajouter
@@ -202,6 +203,7 @@ chargerApparence();
 preparerMenu();
 afficherEcran();
 initialiserRendezVous();
+proposerTutoriel(); // guide de première utilisation (assets/js/tutoriel.js)
 
 /* ---------- Mode hors ligne et mises à jour ----------
    Quand une nouvelle version est publiée (VERSION de sw.js), le service worker la récupère
