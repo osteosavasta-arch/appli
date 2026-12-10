@@ -8,13 +8,15 @@ import { icone } from '../icones.js';
 import { ongletsInfos } from './parametres.js';
 import { lienItineraire } from './contacter.js';
 import { statistiquesRefusees } from '../statistiques.js';
+import { lienRevoirTutoriel } from '../tutoriel.js';
 
 /* Infos pratiques (#infos, #infos/premiere-seance) : tout le pratique au même endroit,
    adresse et itinéraire, horaires, tarif, accès, communes, première séance, installation. */
 export async function afficherInfos(parametre) {
-  const [cabinet, contact] = await Promise.all([
+  const [cabinet, contact, revoirGuide] = await Promise.all([
     chargerJSON('config/cabinet.json'),
     chargerJSON('config/contact.json'),
+    lienRevoirTutoriel(),
   ]);
 
   // Infos pratiques de config/cabinet.json (une ligne vide n'est pas affichée)
@@ -56,6 +58,8 @@ export async function afficherInfos(parametre) {
     <dl class="infos-liste">${lignes}</dl>
 
     ${premiere}
+
+    ${revoirGuide}
 
     <div class="carte">
       <h2 class="carte-titre">Installer l'application</h2>

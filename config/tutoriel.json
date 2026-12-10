@@ -1,0 +1,40 @@
+{
+  "_aide": "Guide de première utilisation : fenêtre affichée à l'ouverture de l'appli tant que la personne n'a pas coché « Ne plus afficher ce message » (choix gardé dans son téléphone). On peut le revoir depuis Infos → « Revoir le guide ». Ne s'affiche que si \"statut\" vaut \"validee\" (sans accent). Pour chaque étape : onglet = onglet du menu mis en valeur sur le petit menu dessiné (accueil, conseils, rendez-vous, contacter, infos, ou vide). Modifiez seulement le texte entre guillemets ; on peut ajouter ou retirer une étape (bloc entre accolades).",
+  "statut": "validee",
+  "titre": "Découvrir l'appli",
+  "boutons": {
+    "passer": "Passer",
+    "precedent": "Précédent",
+    "suivant": "Suivant",
+    "terminer": "C'est parti",
+    "nePlusAfficher": "Ne plus afficher ce message",
+    "revoir": "Revoir le guide de l'appli"
+  },
+  "etapes": [
+    {
+      "onglet": "",
+      "titre": "Bienvenue au cabinet",
+      "texte": "Cette appli rassemble tout ce qu'il faut entre deux séances : rendez-vous, contact et conseils. Aucun compte, aucun cookie : ce que vous y notez reste dans votre téléphone."
+    },
+    {
+      "onglet": "rendez-vous",
+      "titre": "Prendre rendez-vous",
+      "texte": "Le bouton « Rendez-vous », en bas de l'écran, ouvre la prise de rendez-vous en ligne. Au retour, notez votre rendez-vous : il apparaît dans « Mon RDV » et vous pouvez l'ajouter à votre agenda avec un rappel la veille."
+    },
+    {
+      "onglet": "contacter",
+      "titre": "Contacter le cabinet",
+      "texte": "Appel, SMS, WhatsApp ou e-mail, avec des messages pré-écrits selon votre besoin. En retard ? « Je suis en retard » prévient le cabinet en deux gestes."
+    },
+    {
+      "onglet": "conseils",
+      "titre": "Conseils pratiques",
+      "texte": "Les étirements en vidéo, les fruits et légumes de saison, des menus de la semaine avec leur liste de courses, et votre carnet pour les retrouver."
+    },
+    {
+      "onglet": "infos",
+      "titre": "Infos pratiques",
+      "texte": "Adresse et itinéraire, horaires, tarif, préparation de la première séance et installation de l'appli. Vous pourrez revoir ce guide à tout moment depuis cet onglet."
+    }
+  ]
+}
