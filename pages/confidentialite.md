@@ -60,6 +60,7 @@ Pour savoir si l'application est utile, le cabinet compte de façon anonyme, ave
 - les boutons touchés : « Prendre rendez-vous », « Appeler », SMS, WhatsApp, e-mail, « Je suis en retard », ainsi que les boutons d'aide à l'installation (« Installer l'application », « Ouvrir dans Chrome », « Copier le lien ») ;
 - le fait de noter un rendez-vous dans l'application ou de l'ajouter à son agenda (« rdv-enregistre », « rdv-agenda »), sans la date ni l'heure ;
 - les ouvertures depuis la fenêtre intégrée d'une autre application (Instagram, Facebook…), sans dire laquelle, pour savoir combien de personnes ont besoin de l'aide pour ouvrir l'appli dans leur navigateur.
+- l'arrivée dans l'application depuis le lien du mail envoyé avec votre facture, et l'installation qui suit éventuellement (« arrivee-mail », « installation-via-mail »). Pour cela, l'application garde dans votre téléphone le seul mot « mail » jusqu'à l'installation. Aucune information sur vous ni sur la facture n'est transmise.
 
 Seuls le nom de l'action et, pour les ouvertures et installations, le type d'appareil sont envoyés (par exemple « contact-sms » ou « installation-tablette »). Le type d'appareil est déduit dans votre téléphone : ni le modèle, ni la marque, ni aucun identifiant ne sont transmis. Ne sont jamais envoyés : le motif choisi, votre nom, vos notes, vos dates (dont celle de votre rendez-vous), vos menus, ni le contenu d'un message. L'application ne sait pas si un rendez-vous a été pris, si un appel a abouti ou si un message a été envoyé.
 

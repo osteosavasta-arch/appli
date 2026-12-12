@@ -4,6 +4,7 @@
    de contacts partent de l'appli (rendez-vous, appel, SMS, WhatsApp, e-mail).
 
    Ce qui est envoyé : uniquement le nom de l'action (ex. « contact-sms »),
+   la provenance éventuelle (ex. « mail » pour le lien du mail facture),
    et pour les ouvertures et installations le type d'appareil
    (« telephone », « tablette » ou « ordinateur »).
    Jamais le motif, le nom saisi, une note, ni aucune donnée de santé.
@@ -81,11 +82,32 @@ const appareil = typeAppareil();
 // et par type d'appareil (ex. « ouverture-appli-installee-telephone »).
 compter(`${appliInstallee() ? 'ouverture-appli-installee' : 'ouverture-navigateur'}-${appareil}`, false);
 
+/* ---------- Provenance (ex. lien du mail envoyé avec la facture) ----------
+   La page osteo-savasta.fr/application ajoute « ?depuis=mail » au lien vers
+   l'appli quand la personne arrive du mail. On compte cette arrivée, on garde
+   seulement le mot « mail » sur le téléphone (rien de personnel), puis on
+   retire le paramètre de l'adresse (pas de double comptage au rechargement). */
+const CLE_PROVENANCE = 'osteo-statistiques-provenance';
+const parametresAdresse = new URLSearchParams(location.search);
+const depuis = (parametresAdresse.get('depuis') || '').toLowerCase();
+if (/^[a-z0-9-]{1,30}$/.test(depuis)) {
+  compter(`arrivee-${depuis}-${appareil}`);
+  if (!lire(CLE_INSTALLATION)) ecrire(CLE_PROVENANCE, depuis);
+}
+if (parametresAdresse.has('depuis')) {
+  parametresAdresse.delete('depuis');
+  const reste = parametresAdresse.toString();
+  history.replaceState(history.state, '', `${location.pathname}${reste ? `?${reste}` : ''}${location.hash}`);
+}
+
 // Installation : comptée une seule fois par téléphone, à la première ouverture
 // depuis l'écran d'accueil (marche sur Android et sur iPhone).
 if (appliInstallee() && !lire(CLE_INSTALLATION) && !statistiquesRefusees()) {
   ecrire(CLE_INSTALLATION, '1');
   compter(`installation-${appareil}`);
+  // Installation qui suit une arrivée par un lien suivi (ex. mail facture)
+  const provenance = lire(CLE_PROVENANCE);
+  if (provenance) compter(`installation-via-${provenance}`);
 }
 
 /* ---------- Actions de contact ---------- */
