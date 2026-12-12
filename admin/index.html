@@ -158,6 +158,12 @@ const COMPTEURS = [
   { titre: '« Je suis en retard »', chemins: ['retard-sms', 'retard-whatsapp'] },
   { titre: 'RDV notés dans l\'appli', chemins: ['rdv-enregistre'] },
   { titre: 'RDV ajoutés à l\'agenda', chemins: ['rdv-agenda'] },
+  // Lien « Installer l'application » du mail envoyé avec la facture :
+  // 1) clic dans le mail (compté par la page osteo-savasta.fr/application),
+  // 2) arrivée dans l'appli depuis cette page, 3) installation qui suit.
+  { titre: 'Mail facture : clics sur le lien', chemins: ['mail-clic-facture_j0'], principal: true },
+  { titre: 'Mail facture : appli ouverte', chemins: parAppareil('arrivee-mail'), repartition: true },
+  { titre: 'Mail facture : installations', chemins: ['installation-via-mail'], principal: true },
 ];
 
 // Fichiers de contenu dont chaque élément porte un "statut"
