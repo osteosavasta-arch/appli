@@ -33,7 +33,7 @@
     "statut": "validee",
     "bouton": "Je suis en retard",
     "titre": "Prévenir le cabinet de votre retard",
-    "minutes": [5, 10, 15, 20],
+    "minutes": [5, 10],
     "message": "Bonjour, je suis en route pour mon rendez-vous, j'aurai environ {minutes} minutes de retard. Merci de votre compréhension."
   },
   "identite": {
